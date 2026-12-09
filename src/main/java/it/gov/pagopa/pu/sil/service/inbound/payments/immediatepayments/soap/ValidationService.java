@@ -12,6 +12,8 @@ import it.veneto.regione.schemas._2012.pagamenti.ente.CtDatiMarcaBolloDigitale;
 import it.veneto.regione.schemas._2012.pagamenti.ente.CtDatiSingoloVersamentoDovuti;
 import it.veneto.regione.schemas._2012.pagamenti.ente.CtDatiVersamentoDovutiEntiSecondari;
 import java.math.BigDecimal;
+import java.util.Objects;
+
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -79,7 +81,7 @@ public class ValidationService {
         "Dovuti non presenti"
       );
     } else if (request.getListaDovuti().getElementoListaDovutis().stream()
-      .anyMatch(x -> !StringUtils.equals(x.getCodIpaEnte(), orgIpaCode))) {
+      .anyMatch(x -> !Objects.equals(x.getCodIpaEnte(), orgIpaCode))) {
       throw new InvalidValueException(
         ErrorCodeConstants.ERROR_CODE_INVALID_ORGANIZATION,
         "codIpaEnte doesn't match with orgIpaCode",

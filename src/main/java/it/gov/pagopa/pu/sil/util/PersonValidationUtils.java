@@ -9,6 +9,7 @@ import it.veneto.regione.schemas._2012.pagamenti.ente.StTipoIdentificativoUnivoc
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Optional;
 
 public class PersonValidationUtils {
@@ -123,7 +124,7 @@ public class PersonValidationUtils {
   }
 
   private static boolean isItalianNation(CtSoggettoPagatore soggettoPagatore) {
-    return StringUtils.equals(Locale.ITALY.getCountry(), soggettoPagatore.getNazionePagatore());
+    return Objects.equals(Locale.ITALY.getCountry(), soggettoPagatore.getNazionePagatore());
   }
 
   private static boolean isValidNation(CtSoggettoPagatore soggettoPagatore) {
