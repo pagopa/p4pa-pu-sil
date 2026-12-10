@@ -6,7 +6,6 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.PersonEntityType;
 import it.veneto.regione.schemas._2012.pagamenti.ente.Bilancio;
 import it.veneto.regione.schemas._2012.pagamenti.ente.CtAccertamento;
 import it.veneto.regione.schemas._2012.pagamenti.ente.CtIdentificativoUnivocoPersonaFG;
-import it.veneto.regione.schemas._2012.pagamenti.ente.StTipoIdentificativoUnivocoPersFG;
 import org.apache.commons.lang3.StringUtils;
 
 import java.math.BigDecimal;
@@ -14,6 +13,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -71,19 +71,20 @@ public class ValidationUtils {
   }
 
   public static boolean verifyValidAnonymousDebtor(DebtPositionTypeOrg debtPositionTypeOrg, PersonDTO personDTO) {
-    return debtPositionTypeOrg!=null && personDTO!=null && (
-      StringUtils.equals(personDTO.getFiscalCode(), Constants.ANONYMOUS_FISCAL_CODE) &&
-      PersonEntityType.F.equals(personDTO.getEntityType()) &&
-      Boolean.TRUE.equals(debtPositionTypeOrg.getFlagAnonymousFiscalCode()) ||
-      !StringUtils.equals(personDTO.getFiscalCode(), Constants.ANONYMOUS_FISCAL_CODE));
+    return debtPositionTypeOrg!=null && personDTO!=null &&
+      verifyValidAnonymousCf(debtPositionTypeOrg, personDTO.getFiscalCode(), personDTO.getEntityType().getValue());
   }
 
   public static boolean verifyValidAnonymousDebtor(DebtPositionTypeOrg debtPositionTypeOrg, CtIdentificativoUnivocoPersonaFG debtorFiscalCode) {
-    return debtPositionTypeOrg!=null && debtorFiscalCode!=null && (
-      StringUtils.equals(debtorFiscalCode.getCodiceIdentificativoUnivoco(), Constants.ANONYMOUS_FISCAL_CODE) &&
-        StTipoIdentificativoUnivocoPersFG.F.equals(debtorFiscalCode.getTipoIdentificativoUnivoco()) &&
-        Boolean.TRUE.equals(debtPositionTypeOrg.getFlagAnonymousFiscalCode()) ||
-        !StringUtils.equals(debtorFiscalCode.getCodiceIdentificativoUnivoco(), Constants.ANONYMOUS_FISCAL_CODE));
+    return debtPositionTypeOrg!=null && debtorFiscalCode!=null &&
+      verifyValidAnonymousCf(debtPositionTypeOrg,
+        debtorFiscalCode.getCodiceIdentificativoUnivoco(),
+        debtorFiscalCode.getTipoIdentificativoUnivoco().value());
+  }
+
+  private static boolean verifyValidAnonymousCf(DebtPositionTypeOrg debtPositionTypeOrg, String cf, String entityType) {
+    return !Objects.equals(cf, Constants.ANONYMOUS_FISCAL_CODE) || PersonEntityType.F.getValue().equals(entityType) &&
+      Boolean.TRUE.equals(debtPositionTypeOrg.getFlagAnonymousFiscalCode());
   }
 
   public static boolean isValidISOCountry(final String s) {
