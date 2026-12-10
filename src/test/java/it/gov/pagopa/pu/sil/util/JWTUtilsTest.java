@@ -13,7 +13,6 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.security.NoSuchAlgorithmException;
-import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
 import java.security.spec.InvalidKeySpecException;
 import java.util.Date;
@@ -49,18 +48,18 @@ class JWTUtilsTest {
     @Test
     void givenInvalidTokenWhenIsJWTExpiredThenException() {
         // Given
-        String invalidtoken = "INVALIDTOKEN";
+        String invalidToken = "INVALIDTOKEN";
         // Then
-        assertThrows(JWTDecodeException.class, () -> JWTUtils.isJWTExpired(invalidtoken));
+        assertThrows(JWTDecodeException.class, () -> JWTUtils.isJWTExpired(invalidToken));
     }
 //endregion
 
 //region test signJwt
     @Test
-    void whensignJwtThenOk() throws InvalidKeySpecException, NoSuchAlgorithmException, IOException {
+    void whenSignJwtThenOk() throws InvalidKeySpecException, NoSuchAlgorithmException, IOException {
         // Given
-        RSASSASigner signer = new RSASSASigner(CertUtils.<RSAPrivateKey>pemKey2PrivateKey("RSA",CertUtilsTest.PRIVATE_KEY));
-        JWTVerifier verifier = JWT.require(Algorithm.RSA512(CertUtils.<RSAPublicKey>pemPub2PublicKey("RSA", CertUtilsTest.PUBLIC_KEY))).build();
+        RSASSASigner signer = new RSASSASigner(CertUtils.pemKey2PrivateKey("RSA",CertUtilsTest.PRIVATE_KEY));
+        JWTVerifier verifier = JWT.require(Algorithm.RSA512((RSAPublicKey) CertUtils.pemPub2PublicKey("RSA", CertUtilsTest.PUBLIC_KEY))).build();
 
         // Then
         SignedJWT result = JWTUtils.signJwt(new JWTClaimsSet.Builder().build(), "KID", JWSAlgorithm.RS512, signer);
