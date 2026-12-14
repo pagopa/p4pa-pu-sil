@@ -6,16 +6,16 @@ import org.gradle.api.tasks.testing.logging.TestLogEvent
 
 plugins {
   java
-  id("org.springframework.boot") version "4.1.2"
+  id("org.springframework.boot") version "4.2.0"
   id("io.spring.dependency-management") version "1.1.7"
   jacoco
-  id("org.sonarqube") version "7.5.0.8588"
-  id("org.openapi.generator") version "7.27.0"
+  id("org.sonarqube") version "7.6.0.18749"
+  id("org.openapi.generator") version "7.28.0"
   id("org.ajoberstar.grgit") version "5.3.3"
-  id("com.gorylenko.gradle-git-properties") version "4.0.1"
+  id("com.gorylenko.gradle-git-properties") version "4.0.2"
   //code generation for soap webservices classes (via  jaxb)
   id("com.intershop.gradle.jaxb") version "9.0.0"
-  id("com.github.jk1.dependency-license-report") version "3.1.5"
+  id("com.github.jk1.dependency-license-report") version "3.1.6"
 }
 
 group = "it.gov.pagopa.payhub"
@@ -59,19 +59,19 @@ repositories {
   mavenCentral()
 }
 
-val springDocOpenApiVersion = "3.2.0"
+val springDocOpenApiVersion = "3.3.0"
 val openApiToolsVersion = "0.2.13"
-val micrometerOtelBridgeVersion = "1.7.2"
-val micrometerPrometheusVersion = "1.17.2"
-val httpClientVersion = "5.6.5"
-val httpCoreVersion = "5.4.4"
+val micrometerOtelBridgeVersion = "1.8.0"
+val micrometerPrometheusVersion = "1.18.0"
+val httpClientVersion = "5.6.6"
+val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
-val lz4JavaVersion = "1.12.1"
-val springWolfAsyncApiVersion = "2.9.0"
-val springWolfUiAsyncApiVersion = "2.9.0"
+val lz4JavaVersion = "1.16.0"
+val springWolfAsyncApiVersion = "3.0.0"
+val springWolfUiAsyncApiVersion = "3.0.0"
 val podamVersion = "8.0.2.RELEASE"
-val jaxbVersion = "4.0.9"
-val jaxbApiVersion = "4.0.5"
+val jaxbVersion = "4.0.10"
+val jaxbApiVersion = "4.0.6"
 val jaxbXewPluginVersion = "2.1"
 val jaxbPluginVersion = "4.0.16"
 val activationVersion = "2.1.4"
@@ -79,9 +79,9 @@ val xmlSchemaVersion = "2.3.3"
 val caffeineVersion = "3.3.1"
 val javaJwtVersion = "4.6.2"
 val jwksRsaVersion = "0.24.2"
-val bouncycastleVersion = "1.86"
-val nimbusJoseJwtVersion = "10.10"
-val commonsLang3Version = "3.21.0"
+val bouncycastleVersion = "1.87"
+val nimbusJoseJwtVersion = "10.11.1"
+val commonsLang3Version = "3.22.0"
 
 val springCloudDepsVersion = "2025.1.3"
 
