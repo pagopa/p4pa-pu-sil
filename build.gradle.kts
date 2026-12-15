@@ -81,7 +81,6 @@ val javaJwtVersion = "4.6.2"
 val jwksRsaVersion = "0.24.2"
 val bouncycastleVersion = "1.87"
 val nimbusJoseJwtVersion = "10.11.1"
-val commonsLang3Version = "3.22.0"
 
 val springCloudDepsVersion = "2026.0.0"
 
@@ -124,10 +123,7 @@ dependencies {
   }
   implementation("io.micrometer:micrometer-tracing-bridge-otel:$micrometerOtelBridgeVersion")
   implementation("io.micrometer:micrometer-registry-prometheus:$micrometerPrometheusVersion")
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion") {
-    exclude(group = "org.apache.commons", module = "commons-lang3")
-  }
-  implementation("org.apache.commons:commons-lang3:$commonsLang3Version")
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion")
   implementation("org.openapitools:jackson-databind-nullable:$openApiToolsVersion")
   implementation("org.apache.httpcomponents.client5:httpclient5:$httpClientVersion")
   implementation("org.apache.httpcomponents.core5:httpcore5-h2:$httpCoreVersion")
