@@ -7,10 +7,9 @@ import com.nimbusds.jose.crypto.RSASSASigner;
 import it.gov.pagopa.pu.sil.config.rest.agid.PuIntegrityDataConfig;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.springframework.test.json.JsonAssert;
+import org.springframework.test.json.JsonComparator;
 import org.springframework.test.json.JsonCompareMode;
 
-import java.security.interfaces.RSAPrivateKey;
 import java.util.List;
 import java.util.Map;
 
@@ -20,7 +19,7 @@ public class AgidUtilsTest {
 
   static {
     try {
-      signer = new RSASSASigner(CertUtils.<RSAPrivateKey>pemKey2PrivateKey("RSA", CertUtilsTest.PRIVATE_KEY));
+      signer = new RSASSASigner(CertUtils.pemKey2PrivateKey("RSA", CertUtilsTest.PRIVATE_KEY));
     } catch (Exception e) {
       throw new IllegalStateException(e);
     }
@@ -45,7 +44,7 @@ public class AgidUtilsTest {
 
     // Then
     DecodedJWT decoded = JWT.decode(token);
-    JsonAssert.comparator(JsonCompareMode.STRICT).assertIsMatch(
+    JsonComparator.of(JsonCompareMode.STRICT).assertIsMatch(
       Map.of(
         RegisteredClaims.JWT_ID, decoded.getClaim(RegisteredClaims.JWT_ID),
         RegisteredClaims.ISSUER, puIntegrityDataConfig.getIssuer(),
