@@ -8,14 +8,14 @@ import it.gov.pagopa.pu.sil.config.rest.agid.AgidDataIntegrityInterceptor;
 import it.gov.pagopa.pu.sil.config.rest.agid.PuIntegrityDataConfig;
 import jakarta.annotation.PreDestroy;
 import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Component
+@Service
 public class PaymentNotificationApisHolder {
   private final PaymentNotificationApiClientConfig clientConfig;
   private final RestTemplate restTemplate;

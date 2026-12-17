@@ -14,11 +14,11 @@ import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 import it.veneto.regione.pagamenti.ente.PaaSILInviaDovuti;
 import it.veneto.regione.schemas._2012.pagamenti.ente.Dovuti;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Component
+@Service
 @Slf4j
 public class PaaSILInviaDovutiMapper extends AbstractImmediatePaymentsMapper {
 

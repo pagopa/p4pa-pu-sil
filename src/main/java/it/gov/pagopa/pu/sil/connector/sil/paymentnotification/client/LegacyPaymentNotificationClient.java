@@ -11,9 +11,9 @@ import it.gov.pagopa.pu.sil.utils.Utilities;
 import it.gov.pagopa.sil.paymentnotificationlegacy.dto.generated.PaymentNotification;
 import org.apache.commons.lang3.tuple.Triple;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class LegacyPaymentNotificationClient {
   private final LegacyPaymentNotificationApisHolder legacyPaymentNotificationApisHolder;
   private final RegistryLogger registryLogger;

@@ -12,9 +12,9 @@ import it.gov.pagopa.sil.actualization.dto.generated.Payment;
 import it.gov.pagopa.sil.actualization.dto.generated.UpdatedPayment;
 import org.apache.commons.lang3.tuple.Triple;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class ActualizationClient {
   private final ActualizationApisHolder actualizationApisHolder;
   private final RegistryLogger registryLogger;

@@ -6,14 +6,14 @@ import it.gov.pagopa.sil.paymentnotificationlegacy.dto.generated.PaymentNotifica
 import it.gov.pagopa.sil.paymentnotificationlegacy.generated.ApiClient;
 import jakarta.annotation.PreDestroy;
 import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Component
+@Service
 public class LegacyPaymentNotificationApisHolder {
   private final PaymentNotificationApiClientConfig clientConfig;
   private final RestTemplate restTemplate;

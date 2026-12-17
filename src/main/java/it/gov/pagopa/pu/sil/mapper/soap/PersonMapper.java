@@ -8,9 +8,9 @@ import it.gov.pagopa.pu.sil.utils.PersonValidationUtils;
 import it.gov.pagopa.pu.sil.utils.ValidationUtils;
 import it.veneto.regione.schemas._2012.pagamenti.ente.CtSoggettoPagatore;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class PersonMapper {
 
   public PersonDTO getAndValidateDebtor(CtSoggettoPagatore soggettoPagatore) {

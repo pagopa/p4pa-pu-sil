@@ -5,13 +5,13 @@ import it.gov.pagopa.sil.actualizationlegacy.client.generated.DefaultApi;
 import it.gov.pagopa.pu.sil.config.rest.RestTemplateConfig;
 import jakarta.annotation.PreDestroy;
 import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Component
+@Service
 public class LegacyActualizationApisHolder {
   private final ActualizationApiClientConfig clientConfig;
   private final RestTemplate restTemplate;

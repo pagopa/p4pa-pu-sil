@@ -11,9 +11,9 @@ import it.gov.pagopa.sil.actualizationlegacy.dto.generated.Credentials;
 import it.gov.pagopa.sil.actualizationlegacy.dto.generated.Token;
 import org.apache.commons.lang3.tuple.Triple;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class LegacyBasicAuthClient {
   private final LegacyActualizationApisHolder legacyActualizationApisHolder;
   private final RegistryLogger registryLogger;

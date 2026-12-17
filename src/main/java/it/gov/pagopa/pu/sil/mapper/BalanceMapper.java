@@ -7,13 +7,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import it.gov.pagopa.pu.sil.exception.BalanceParseException;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
-@Component
+@Service
 @Slf4j
 public class BalanceMapper {
 

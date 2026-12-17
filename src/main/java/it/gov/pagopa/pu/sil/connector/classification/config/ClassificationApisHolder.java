@@ -8,11 +8,11 @@ import it.gov.pagopa.pu.sil.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.pu.sil.connector.classification.mapper.ClassificationErrorDTOMapper;
 import jakarta.annotation.PreDestroy;
 import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import tools.jackson.databind.json.JsonMapper;
 
-@Component
+@Service
 public class ClassificationApisHolder {
   private final AssessmentsBalanceViewSearchControllerApi assessmentsBalanceViewSearchControllerApi;
 

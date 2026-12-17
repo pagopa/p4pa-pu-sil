@@ -8,12 +8,12 @@ import it.gov.pagopa.pu.sil.dto.generated.PaymentDTO;
 import it.gov.pagopa.pu.sil.dto.generated.TransferDTO;
 import it.gov.pagopa.pu.sil.utils.Constants;
 import it.gov.pagopa.pu.sil.utils.Utilities;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
 
-@Component
+@Service
 public class InstantPaymentMapper {
   private final DebtPositionTypeService debtPositionTypeService;
   private final TransferMapper transferMapper;
