@@ -81,6 +81,7 @@ val javaJwtVersion = "4.6.2"
 val jwksRsaVersion = "0.24.2"
 val bouncycastleVersion = "1.87"
 val nimbusJoseJwtVersion = "10.11.1"
+val jackson2CoreVersion = "2.23.1"
 
 val springCloudDepsVersion = "2026.0.0"
 
@@ -137,6 +138,7 @@ dependencies {
   implementation("com.auth0:java-jwt:$javaJwtVersion")
   implementation("com.auth0:jwks-rsa:$jwksRsaVersion")
   implementation("org.bouncycastle:bcprov-jdk18on:$bouncycastleVersion")
+  implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jackson2CoreVersion}") // remove me once com.auth0:java-jwt will remove support for jackson 2 (expected on versions >= 5.0.0)
 
   // CVE Security dependencies
   implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")
