@@ -37,8 +37,8 @@ import it.gov.pagopa.pu.sil.service.inbound.payments.ingestionflowfile.Ingestion
 import it.gov.pagopa.pu.sil.service.inbound.payments.ingestionflowfile.IngestionFlowFileProcessingStatusService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.soap.*;
 import it.gov.pagopa.pu.sil.service.inbound.payments.singleimport.soap.PaaSILImportaDovutoService;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.veneto.regione.pagamenti.ente.*;
 import it.veneto.regione.pagamenti.ente.ppthead.IntestazionePPT;
 import org.apache.commons.lang3.tuple.Pair;

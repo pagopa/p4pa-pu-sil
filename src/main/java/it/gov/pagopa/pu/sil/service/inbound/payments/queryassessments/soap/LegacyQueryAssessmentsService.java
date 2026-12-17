@@ -6,16 +6,14 @@ import it.gov.pagopa.pu.sil.connector.classification.AssessmentService;
 import it.gov.pagopa.pu.sil.exception.common.InvalidValueException;
 import it.gov.pagopa.pu.sil.mapper.soap.LegacyAssessmentsBalanceMapper;
 import it.gov.pagopa.pu.sil.service.inbound.payments.queryassessments.BaseQueryAssessmentsService;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.sil.util.ValidationUtils;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.ValidationUtils;
 import it.veneto.regione.pagamenti.pivot.ente.*;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
-@Slf4j
 @Service
 public class LegacyQueryAssessmentsService extends BaseQueryAssessmentsService<PivotSILChiediAccertamentoRisposta> {
 

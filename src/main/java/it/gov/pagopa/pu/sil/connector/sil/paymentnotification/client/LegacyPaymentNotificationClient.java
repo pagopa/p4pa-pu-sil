@@ -1,6 +1,5 @@
 package it.gov.pagopa.pu.sil.connector.sil.paymentnotification.client;
 
-import it.gov.pagopa.sil.paymentnotificationlegacy.dto.generated.PaymentNotification;
 import it.gov.pagopa.pu.auth.dto.generated.UserInfo;
 import it.gov.pagopa.pu.organization.dto.generated.OrgSilServiceDTO;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryOutcome;
@@ -8,13 +7,12 @@ import it.gov.pagopa.pu.sil.connector.sil.paymentnotification.config.LegacyPayme
 import it.gov.pagopa.pu.sil.registry.RegistryContextData;
 import it.gov.pagopa.pu.sil.registry.RegistryEventType;
 import it.gov.pagopa.pu.sil.registry.RegistryLogger;
-import it.gov.pagopa.pu.sil.util.Utilities;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.sil.utils.Utilities;
+import it.gov.pagopa.sil.paymentnotificationlegacy.dto.generated.PaymentNotification;
 import org.apache.commons.lang3.tuple.Triple;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-@Slf4j
 @Component
 public class LegacyPaymentNotificationClient {
   private final LegacyPaymentNotificationApisHolder legacyPaymentNotificationApisHolder;

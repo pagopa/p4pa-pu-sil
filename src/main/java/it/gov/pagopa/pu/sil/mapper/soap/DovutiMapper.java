@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.sil.mapper.soap;
 
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionTypeOrg;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentDTO;
-import it.gov.pagopa.pu.sil.util.ConversionUtils;
+import it.gov.pagopa.pu.sil.utils.ConversionUtils;
 import it.veneto.regione.schemas._2012.pagamenti.ente.*;
 import org.springframework.stereotype.Component;
 

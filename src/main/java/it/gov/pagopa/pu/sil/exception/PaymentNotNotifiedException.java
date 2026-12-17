@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.sil.exception;
 
 import it.gov.pagopa.pu.sil.exception.common.BaseBusinessException;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 
 public class PaymentNotNotifiedException extends BaseBusinessException {
 

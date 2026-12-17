@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.sil.config.rest;
 
 import it.gov.pagopa.pu.sil.performancelogger.RestInvokePerformanceLogger;
-import it.gov.pagopa.pu.sil.util.HttpUtils;
+import it.gov.pagopa.pu.sil.utils.HttpUtils;
 import it.gov.pagopa.pu.sil.security.SecurityUtils;
 import jakarta.annotation.Nonnull;
 import lombok.extern.slf4j.Slf4j;

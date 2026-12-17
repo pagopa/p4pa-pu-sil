@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.sil.connector.organization.mapper;
 import it.gov.pagopa.pu.organization.dto.generated.OrganizationErrorDTO;
 import it.gov.pagopa.pu.sil.config.rest.PuErrorDTO;
 import it.gov.pagopa.pu.sil.dto.generated.ErrorFieldDTO;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

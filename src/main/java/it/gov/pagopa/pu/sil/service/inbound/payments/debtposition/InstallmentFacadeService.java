@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.sil.service.inbound.payments.debtposition;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentStatus;
 import it.gov.pagopa.pu.sil.connector.debtpositions.InstallmentService;
-import it.gov.pagopa.pu.sil.util.Constants;
+import it.gov.pagopa.pu.sil.utils.Constants;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

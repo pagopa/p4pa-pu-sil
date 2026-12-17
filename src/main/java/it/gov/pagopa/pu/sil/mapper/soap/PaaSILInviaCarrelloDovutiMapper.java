@@ -10,7 +10,7 @@ import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.DebtPositionIn
 import it.gov.pagopa.pu.sil.service.inbound.payments.immediatepayments.PaymentRequestMappingResult;
 import it.gov.pagopa.pu.sil.service.inbound.payments.immediatepayments.soap.ValidationService;
 import it.gov.pagopa.pu.sil.service.JAXBTransformService;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 import it.veneto.regione.pagamenti.ente.ElementoListaDovuti;
 import it.veneto.regione.pagamenti.ente.ListaDovutiEntiSecondari;
 import it.veneto.regione.pagamenti.ente.PaaSILInviaCarrelloDovuti;

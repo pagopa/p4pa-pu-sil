@@ -4,7 +4,7 @@ import it.gov.pagopa.pu.sil.config.json.JsonConfig;
 import it.gov.pagopa.pu.sil.config.rest.agid.AgidDataIntegrityInterceptor;
 import it.gov.pagopa.pu.sil.config.rest.agid.PuIntegrityDataConfig;
 import it.gov.pagopa.pu.sil.connector.BaseApiHolderTest;
-import it.gov.pagopa.pu.sil.util.CertUtilsTest;
+import it.gov.pagopa.pu.sil.utils.CertUtilsTest;
 import it.gov.pagopa.sil.paymentnotification.dto.generated.PaymentDataDTO;
 import it.gov.pagopa.sil.paymentnotification.dto.generated.PaymentNotificationRequest;
 import org.junit.jupiter.api.AfterEach;

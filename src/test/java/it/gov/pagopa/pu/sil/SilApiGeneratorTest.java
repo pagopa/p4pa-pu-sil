@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.sil;
 
 import io.github.springwolf.core.asyncapi.schemas.converters.SchemaTitleModelConverter;
 import io.swagger.v3.core.converter.ModelConverters;
-import it.gov.pagopa.pu.sil.util.CertUtilsTest;
+import it.gov.pagopa.pu.sil.utils.CertUtilsTest;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

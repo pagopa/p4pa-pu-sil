@@ -2,8 +2,8 @@ package it.gov.pagopa.pu.sil.config.agid;
 
 import it.gov.pagopa.pu.sil.config.rest.agid.AgidDataIntegrityInterceptor;
 import it.gov.pagopa.pu.sil.config.rest.agid.PuIntegrityDataConfig;
-import it.gov.pagopa.pu.sil.util.AgidUtils;
-import it.gov.pagopa.pu.sil.util.CertUtilsTest;
+import it.gov.pagopa.pu.sil.utils.AgidUtils;
+import it.gov.pagopa.pu.sil.utils.CertUtilsTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;

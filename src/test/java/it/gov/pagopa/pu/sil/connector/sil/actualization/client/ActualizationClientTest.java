@@ -7,7 +7,7 @@ import it.gov.pagopa.pu.sil.registry.RegistryContextData;
 import it.gov.pagopa.pu.sil.registry.RegistryEventType;
 import it.gov.pagopa.pu.sil.registry.RegistryLogger;
 import it.gov.pagopa.pu.sil.registry.RegistryLoggerTest;
-import it.gov.pagopa.pu.sil.util.Utilities;
+import it.gov.pagopa.pu.sil.utils.Utilities;
 import it.gov.pagopa.sil.actualization.client.generated.DefaultApi;
 import it.gov.pagopa.sil.actualization.dto.generated.Payment;
 import it.gov.pagopa.sil.actualization.dto.generated.UpdatedPayment;

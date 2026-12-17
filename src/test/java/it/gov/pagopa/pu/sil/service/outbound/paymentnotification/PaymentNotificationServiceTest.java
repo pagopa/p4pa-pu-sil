@@ -18,7 +18,7 @@ import it.gov.pagopa.pu.sil.mapper.PaymentNotificationMapper;
 import it.gov.pagopa.pu.sil.service.AuthorizationServiceTest;
 import it.gov.pagopa.pu.sil.service.inbound.payments.receipt.ReceiptService;
 import it.gov.pagopa.pu.sil.service.outbound.SilAccessTokenService;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;

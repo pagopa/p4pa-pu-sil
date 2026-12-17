@@ -1,6 +1,6 @@
 package it.gov.pagopa.pu.sil;
 
-import it.gov.pagopa.pu.sil.util.CertUtilsTest;
+import it.gov.pagopa.pu.sil.utils.CertUtilsTest;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

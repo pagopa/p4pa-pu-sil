@@ -15,17 +15,16 @@ import it.gov.pagopa.pu.sil.connector.organization.service.OrganizationService;
 import it.gov.pagopa.pu.sil.exception.common.InvalidValueException;
 import it.gov.pagopa.pu.sil.service.AuthorizationService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.DebtPositionCheckoutService;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.time.OffsetDateTime;
 import java.util.List;
 
-import static it.gov.pagopa.pu.sil.util.Constants.EXCLUDED_DEBT_POSITION_TYPE_CODES;
+import static it.gov.pagopa.pu.sil.utils.Constants.EXCLUDED_DEBT_POSITION_TYPE_CODES;
 
 /**
  * Abstract base class for PaaSIL query payment services.
@@ -35,7 +34,6 @@ import static it.gov.pagopa.pu.sil.util.Constants.EXCLUDED_DEBT_POSITION_TYPE_CO
  * @param <I>  the request type parameter
  * @param <O> the response type parameter
  */
-@Slf4j
 public abstract class AbstractDebtorQueryPaymentService<I, O> {
   public static final String PU_BFF_APP_NAME = "p4pa-pu-bff";
   public static final String RESOURCE_RECEIPT = "receipt";

@@ -1,20 +1,18 @@
 package it.gov.pagopa.pu.sil.connector.sil.actualization.client;
 
-import it.gov.pagopa.sil.actualizationlegacy.dto.generated.Credentials;
-import it.gov.pagopa.sil.actualizationlegacy.dto.generated.Token;
 import it.gov.pagopa.pu.auth.dto.generated.UserInfo;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryOutcome;
 import it.gov.pagopa.pu.sil.connector.sil.actualization.config.LegacyActualizationApisHolder;
 import it.gov.pagopa.pu.sil.registry.RegistryContextData;
 import it.gov.pagopa.pu.sil.registry.RegistryEventType;
 import it.gov.pagopa.pu.sil.registry.RegistryLogger;
-import it.gov.pagopa.pu.sil.util.Utilities;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.sil.utils.Utilities;
+import it.gov.pagopa.sil.actualizationlegacy.dto.generated.Credentials;
+import it.gov.pagopa.sil.actualizationlegacy.dto.generated.Token;
 import org.apache.commons.lang3.tuple.Triple;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-@Slf4j
 @Component
 public class LegacyBasicAuthClient {
   private final LegacyActualizationApisHolder legacyActualizationApisHolder;

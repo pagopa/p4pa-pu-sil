@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.sil.mapper.soap;
 
 import it.gov.pagopa.pu.classification.dto.generated.AssessmentsBalanceView;
-import it.gov.pagopa.pu.sil.util.ConversionUtils;
+import it.gov.pagopa.pu.sil.utils.ConversionUtils;
 import it.veneto.regione.pagamenti.pivot.ente.CtAccertamento;
 import it.veneto.regione.pagamenti.pivot.ente.CtBilancio;
 import it.veneto.regione.pagamenti.pivot.ente.CtCapitolo;

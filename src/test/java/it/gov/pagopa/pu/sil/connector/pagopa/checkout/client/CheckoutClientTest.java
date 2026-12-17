@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.sil.connector.pagopa.checkout.client;
 
 import it.gov.pagopa.nodo.checkout.dto.generated.CartRequest;
 import it.gov.pagopa.pu.sil.connector.pagopa.checkout.config.CheckoutApiClientConfig;
-import it.gov.pagopa.pu.sil.util.StatusModifyingClientHttpResponseWrapper;
+import it.gov.pagopa.pu.sil.utils.StatusModifyingClientHttpResponseWrapper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
