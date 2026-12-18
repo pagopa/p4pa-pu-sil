@@ -1,16 +1,14 @@
 package it.gov.pagopa.pu.sil.connector.send_notification.config;
 
 import it.gov.pagopa.pu.sendnotification.generated.ApiClient;
-import it.gov.pagopa.pu.sendnotification.generated.BaseApi;
 import it.gov.pagopa.pu.sendnotification.client.generated.NotificationApi;
 import it.gov.pagopa.pu.sendnotification.client.generated.SendApi;
 import it.gov.pagopa.pu.sendnotification.dto.generated.SendNotificationErrorDTO;
 import it.gov.pagopa.pu.sil.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.pu.sil.connector.send_notification.mapper.SendNotificationErrorDTOMapper;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 @Service
@@ -23,7 +21,7 @@ public class SendNotificationApisHolder {
 
   public SendNotificationApisHolder(
     SendNotificationApiClientConfig clientConfig,
-    RestTemplateBuilder restTemplateBuilder,
+    RestClient.Builder restClientBuilder,
     JsonMapper jsonMapper
   ) {
     RestTemplate restTemplate = restTemplateBuilder.build();
@@ -59,7 +57,7 @@ public class SendNotificationApisHolder {
     return getApi(accessToken, sendApi);
   }
 
-  private <T extends BaseApi> T getApi(String accessToken, T api) {
+  private <T> T getApi(String accessToken, T api) {
     bearerTokenHolder.set(accessToken);
     return api;
   }

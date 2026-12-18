@@ -1,7 +1,6 @@
 package it.gov.pagopa.pu.sil.connector.processexecutions.config;
 
 import it.gov.pagopa.pu.processexecutions.generated.ApiClient;
-import it.gov.pagopa.pu.processexecutions.generated.BaseApi;
 import it.gov.pagopa.pu.processexecutions.client.generated.ExportFileControllerApi;
 import it.gov.pagopa.pu.processexecutions.client.generated.ExportFileEntityControllerApi;
 import it.gov.pagopa.pu.processexecutions.client.generated.IngestionFlowFileControllerApi;
@@ -10,9 +9,8 @@ import it.gov.pagopa.pu.processexecutions.dto.generated.ProcessExecutionsErrorDT
 import it.gov.pagopa.pu.sil.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.pu.sil.connector.processexecutions.mapper.ProcessExecutionsErrorDTOMapper;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 @Service
@@ -27,7 +25,7 @@ public class ProcessExecutionsApisHolder {
 
   public ProcessExecutionsApisHolder(
     ProcessExecutionsApiClientConfig clientConfig,
-    RestTemplateBuilder restTemplateBuilder,
+    RestClient.Builder restClientBuilder,
     JsonMapper jsonMapper
   ) {
     RestTemplate restTemplate = restTemplateBuilder.build();
@@ -74,7 +72,7 @@ public class ProcessExecutionsApisHolder {
     return getApi(accessToken, exportFileEntityControllerApi);
   }
 
-  private <T extends BaseApi> T getApi(String accessToken, T api) {
+  private <T> T getApi(String accessToken, T api) {
     bearerTokenHolder.set(accessToken);
     return api;
   }

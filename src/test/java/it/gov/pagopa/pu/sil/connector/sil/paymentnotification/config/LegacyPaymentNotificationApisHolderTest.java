@@ -3,16 +3,10 @@ package it.gov.pagopa.pu.sil.connector.sil.paymentnotification.config;
 import it.gov.pagopa.pu.sil.config.json.JsonConfig;
 import it.gov.pagopa.pu.sil.connector.BaseApiHolderTest;
 import it.gov.pagopa.sil.paymentnotificationlegacy.dto.generated.PaymentNotification;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.web.util.DefaultUriBuilderFactory;
 
 import static org.mockito.Mockito.when;
 
@@ -26,16 +20,14 @@ class LegacyPaymentNotificationApisHolderTest extends BaseApiHolderTest {
 
   @BeforeEach
   void setUp() {
-    when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-    when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-
     apiClientConfig = PaymentNotificationApiClientConfig.builder()
       .baseUrl("http://example.com")
       .maxAttempts(3)
+      .printBodyWhenError(true)
       .build();
-    apisHolder = new LegacyPaymentNotificationApisHolder(apiClientConfig, restTemplateBuilderMock, new JsonConfig().objectMapperJackson3());
+    apisHolder = new LegacyPaymentNotificationApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
 
-    verifyHttpClientErrorJsonBodyHandlerConfiguration(apisHolder.getPaymentNotificationLegacyApi(null, "http://serviceexample.com"));
+    verifyApplicationNameConfiguration(apisHolder.getPaymentNotificationLegacyApi(null, "http://serviceexample.com"));
   }
 
   @AfterEach
@@ -50,8 +42,16 @@ class LegacyPaymentNotificationApisHolderTest extends BaseApiHolderTest {
         apisHolder.getPaymentNotificationLegacyApi(accessToken, "http://example.com")
           .paymentNotification(new PaymentNotification("RT123", "OK"));
         return voidMock;
-      },
-      new ParameterizedTypeReference<>() {}
+      });
+  }
+
+  @Test
+  void testClientErrorHandling() {
+    assertClientErrorTranscodedWithoutRetry(accessToken -> {
+        apisHolder.getPaymentNotificationLegacyApi(accessToken, "http://example.com")
+          .paymentNotification(new PaymentNotification("RT123", "OK"));
+        return voidMock;
+      }
     );
   }
 
@@ -63,7 +63,6 @@ class LegacyPaymentNotificationApisHolderTest extends BaseApiHolderTest {
           .paymentNotification(new PaymentNotification("RT123", "OK"));
         return voidMock;
       },
-      new ParameterizedTypeReference<>() {},
       apisHolder::unload,
       AUTH_TYPE.NO_AUTH);
   }

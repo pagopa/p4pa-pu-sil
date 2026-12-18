@@ -1,15 +1,13 @@
 package it.gov.pagopa.pu.sil.connector.auth.config;
 
 import it.gov.pagopa.pu.auth.generated.ApiClient;
-import it.gov.pagopa.pu.auth.generated.BaseApi;
 import it.gov.pagopa.pu.auth.client.generated.AuthnApi;
 import it.gov.pagopa.pu.auth.dto.generated.AuthErrorDTO;
 import it.gov.pagopa.pu.sil.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.pu.sil.connector.auth.mapper.AuthErrorDTOMapper;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 @Service
@@ -21,7 +19,7 @@ public class AuthApisHolder {
 
     public AuthApisHolder(
         AuthApiClientConfig clientConfig,
-        RestTemplateBuilder restTemplateBuilder,
+        RestClient.Builder restClientBuilder,
         JsonMapper jsonMapper
     ) {
         RestTemplate restTemplate = restTemplateBuilder.build();
@@ -46,7 +44,7 @@ public class AuthApisHolder {
         return getApi(accessToken, authnApi);
     }
 
-    private <T extends BaseApi> T getApi(String accessToken, T api) {
+    private <T> T getApi(String accessToken, T api) {
         bearerTokenHolder.set(accessToken);
         return api;
     }

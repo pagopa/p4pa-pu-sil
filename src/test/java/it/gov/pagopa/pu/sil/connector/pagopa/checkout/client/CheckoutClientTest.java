@@ -43,7 +43,7 @@ class CheckoutClientTest {
     CheckoutApiClientConfig apiClientConfig = new CheckoutApiClientConfig();
     apiClientConfig.setBaseUrl("http://example.com");
     Mockito.when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-    checkoutClient = new CheckoutClient(apiClientConfig, restTemplateBuilderMock);
+    checkoutClient = new CheckoutClient(apiClientConfig, restClientBuilder);
   }
 
   @AfterEach

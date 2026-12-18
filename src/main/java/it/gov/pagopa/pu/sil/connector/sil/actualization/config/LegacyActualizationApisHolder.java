@@ -2,11 +2,9 @@ package it.gov.pagopa.pu.sil.connector.sil.actualization.config;
 
 import it.gov.pagopa.sil.actualizationlegacy.generated.ApiClient;
 import it.gov.pagopa.sil.actualizationlegacy.client.generated.DefaultApi;
-import it.gov.pagopa.pu.sil.config.rest.RestTemplateConfig;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -19,7 +17,7 @@ public class LegacyActualizationApisHolder {
   private final ThreadLocal<String> bearerTokenHolder = new ThreadLocal<>();
 
   public LegacyActualizationApisHolder(ActualizationApiClientConfig clientConfig,
-                                       RestTemplateBuilder restTemplateBuilder) {
+                                       RestClient.Builder restClientBuilder) {
     this.restTemplate = restTemplateBuilder.build();
     this.clientConfig = clientConfig;
 

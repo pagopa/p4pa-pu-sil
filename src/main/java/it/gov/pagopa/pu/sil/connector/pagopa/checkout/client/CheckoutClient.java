@@ -3,11 +3,9 @@ package it.gov.pagopa.pu.sil.connector.pagopa.checkout.client;
 import it.gov.pagopa.nodo.checkout.generated.ApiClient;
 import it.gov.pagopa.nodo.checkout.client.generated.DefaultApi;
 import it.gov.pagopa.nodo.checkout.dto.generated.CartRequest;
-import it.gov.pagopa.pu.sil.config.rest.RestTemplateConfig;
 import it.gov.pagopa.pu.sil.connector.pagopa.checkout.config.CheckoutApiClientConfig;
 import it.gov.pagopa.pu.sil.utils.StatusModifyingClientHttpResponseWrapper;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,7 +33,7 @@ public class CheckoutClient {
 
 
   public CheckoutClient(CheckoutApiClientConfig clientConfig,
-                        RestTemplateBuilder restTemplateBuilder) {
+                        RestClient.Builder restClientBuilder) {
 
     RestTemplate restTemplate = restTemplateBuilder.build();
 

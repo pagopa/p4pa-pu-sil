@@ -33,9 +33,6 @@ class PaymentNotificationApisHolderTest extends BaseApiHolderTest {
 
   @BeforeEach
   void setUp() {
-    when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-    when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-
     ArrayList<ClientHttpRequestInterceptor> interceptors = new ArrayList<>();
     when(restTemplateMock.getInterceptors())
       .thenReturn(interceptors);
@@ -47,7 +44,7 @@ class PaymentNotificationApisHolderTest extends BaseApiHolderTest {
 
     apisHolder = new PaymentNotificationApisHolder(clientConfig, puIntegrityDataConfig, restTemplateBuilderMock, new JsonConfig().objectMapperJackson3());
 
-    verifyHttpClientErrorJsonBodyHandlerConfiguration(apisHolder.getPaymentNotificationNativeApi("accessToken", "http://example.com"));
+    verifyApplicationNameConfiguration(apisHolder.getPaymentNotificationNativeApi("accessToken", "http://example.com"));
 
     Assertions.assertEquals(1, interceptors.size());
     Assertions.assertInstanceOf(AgidDataIntegrityInterceptor.class, interceptors.getFirst());
@@ -66,7 +63,6 @@ class PaymentNotificationApisHolderTest extends BaseApiHolderTest {
           .paymentNotification(new PaymentNotificationRequest("RT123", new PaymentDataDTO()));
         return voidMock;
       },
-      new ParameterizedTypeReference<>() {},
       apisHolder::unload,
       AUTH_TYPE.NO_AUTH);
   }
