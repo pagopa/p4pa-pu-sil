@@ -30,8 +30,8 @@ import it.gov.pagopa.pu.sil.service.inbound.payments.ingestionflowfile.Ingestion
 import it.gov.pagopa.pu.sil.service.inbound.payments.ingestionflowfile.IngestionFlowFileProcessingStatusService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.soap.*;
 import it.gov.pagopa.pu.sil.service.inbound.payments.singleimport.soap.PaaSILImportaDovutoService;
-import it.gov.pagopa.pu.sil.util.DateUtils;
-import it.gov.pagopa.pu.sil.util.soap.SoapUtils;
+import it.gov.pagopa.pu.sil.utils.DateUtils;
+import it.gov.pagopa.pu.sil.utils.soap.SoapUtils;
 import it.veneto.regione.pagamenti.ente.*;
 import it.veneto.regione.pagamenti.ente.ppthead.IntestazionePPT;
 import lombok.RequiredArgsConstructor;

@@ -13,7 +13,7 @@
     <jaxb:bindings schemaLocation="PagInf_RP_Esito_6_0_2.xsd" node="/xs:schema[@targetNamespace='http://www.regione.veneto.it/schemas/2012/Pagamenti/Ente/']">
         <jaxb:globalBindings>
             <xjc:simple />
-            <xjc:javaType name="java.lang.String" xmlType="xs:string" adapter="it.gov.pagopa.pu.sil.util.soap.TrimStringXmlAdapter"/>
+            <xjc:javaType name="java.lang.String" xmlType="xs:string" adapter="it.gov.pagopa.pu.sil.utils.soap.TrimStringXmlAdapter"/>
         </jaxb:globalBindings>
     </jaxb:bindings>
 </jaxb:bindings>

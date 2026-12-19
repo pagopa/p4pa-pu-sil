@@ -13,8 +13,7 @@ import it.gov.pagopa.pu.sil.service.AuthorizationService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.DebtPositionCheckoutService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.AbstractDebtorQueryPaymentService.DebtorQueryPaymentRequest;
 import it.gov.pagopa.pu.sil.service.inbound.payments.receipt.ReceiptService;
-import it.gov.pagopa.pu.sil.util.Constants;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.sil.utils.Constants;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -25,7 +24,6 @@ import java.util.Objects;
 import java.util.Optional;
 
 @Service
-@Slf4j
 public class DebtorQueryPaymentService extends AbstractDebtorQueryPaymentService<DebtorQueryPaymentRequest, PaymentHistoryResponseDTO> {
   private final ReceiptService receiptService;
   private final ReceiptMapper receiptMapper;

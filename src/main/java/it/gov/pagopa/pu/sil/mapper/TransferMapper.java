@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.sil.mapper;
 
 import it.gov.pagopa.pu.debtpositions.dto.generated.TransferDTO;
-import it.gov.pagopa.pu.sil.util.Utilities;
+import it.gov.pagopa.pu.sil.utils.Utilities;
 import org.springframework.stereotype.Service;
 
 @Service

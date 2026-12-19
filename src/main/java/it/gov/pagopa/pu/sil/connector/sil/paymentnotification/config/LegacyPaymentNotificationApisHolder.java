@@ -5,31 +5,25 @@ import it.gov.pagopa.sil.paymentnotificationlegacy.client.generated.DefaultApi;
 import it.gov.pagopa.sil.paymentnotificationlegacy.dto.generated.PaymentNotificationError;
 import it.gov.pagopa.sil.paymentnotificationlegacy.generated.ApiClient;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Component
+@Service
 public class LegacyPaymentNotificationApisHolder {
-  private final PaymentNotificationApiClientConfig clientConfig;
-  private final RestTemplate restTemplate;
+  private final RestClient restClient;
   private final Map<String, DefaultApi> legacyPaymentNotificationApisMap = new ConcurrentHashMap<>();
   private final ThreadLocal<String> bearerTokenHolder = new ThreadLocal<>();
 
   public LegacyPaymentNotificationApisHolder(
     PaymentNotificationApiClientConfig clientConfig,
-    RestTemplateBuilder restTemplateBuilder,
+    RestClient.Builder restClientBuilder,
     JsonMapper jsonMapper) {
-    this.restTemplate = restTemplateBuilder.build();
-    this.clientConfig = clientConfig;
-
-    restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "SIL-PAYMENT-NOTIFICATION-LEGACY", clientConfig.isPrintBodyWhenError(),
-      PaymentNotificationError.class, (PaymentNotificationError t) -> t.getCode().getValue(), PaymentNotificationError::getMessage)
-    );
+    this.restClient = clientConfig.buildRestClient(restClientBuilder, new HttpClientErrorJsonBodyHandler<>(jsonMapper, "SIL-PAYMENT-NOTIFICATION-LEGACY",
+      PaymentNotificationError.class, (PaymentNotificationError t) -> t.getCode().getValue(), PaymentNotificationError::getMessage));
   }
 
   @PreDestroy
@@ -40,11 +34,9 @@ public class LegacyPaymentNotificationApisHolder {
   public DefaultApi getPaymentNotificationLegacyApi(String accessToken, String serviceUrl) {
     bearerTokenHolder.set(accessToken);
     return legacyPaymentNotificationApisMap.computeIfAbsent(serviceUrl, url -> {
-      ApiClient apiClient = new ApiClient(restTemplate);
+      ApiClient apiClient = new ApiClient(restClient);
       apiClient.setBasePath(serviceUrl);
       apiClient.setBearerToken(bearerTokenHolder::get);
-      apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-      apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
       return new DefaultApi(apiClient);
     });
   }

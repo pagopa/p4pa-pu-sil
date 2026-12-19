@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.sil.registry.extrainfo;
 
 import it.gov.pagopa.pu.sil.registry.RegistryLogger;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.veneto.regione.pagamenti.ente.PaaSILInviaCarrelloDovuti;
 import it.veneto.regione.pagamenti.ente.PaaSILInviaCarrelloDovutiRisposta;
 import org.junit.jupiter.api.extension.ExtendWith;

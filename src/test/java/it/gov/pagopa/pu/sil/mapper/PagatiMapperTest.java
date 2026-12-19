@@ -4,7 +4,7 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.*;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
 import it.gov.pagopa.pu.sil.connector.debtpositions.ReceiptService;
 import it.gov.pagopa.pu.sil.service.JAXBTransformService;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.veneto.regione.schemas._2012.pagamenti.ente.Pagati;
 import it.veneto.regione.schemas._2012.pagamenti.ente.PagatiConRicevuta;
 import org.junit.jupiter.api.Assertions;
@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
 
-import static it.gov.pagopa.pu.sil.util.Constants.INSTALLMENT_REMITTANCE_INFORMATION_PLACEHOLDER;
+import static it.gov.pagopa.pu.sil.utils.Constants.INSTALLMENT_REMITTANCE_INFORMATION_PLACEHOLDER;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)

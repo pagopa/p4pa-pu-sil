@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.sil.mapper.soap;
 
 import it.gov.pagopa.pu.processexecutions.dto.generated.ClassificationsExportFileFilter;
 import it.gov.pagopa.pu.processexecutions.dto.generated.ClassificationsExportFileRequestDTO;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.veneto.regione.pagamenti.pivot.ente.*;
 import org.junit.jupiter.api.Test;
 

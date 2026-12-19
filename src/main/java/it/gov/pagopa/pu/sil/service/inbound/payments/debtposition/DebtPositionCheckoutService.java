@@ -13,8 +13,8 @@ import it.gov.pagopa.pu.sil.connector.pagopa.checkout.CheckoutService;
 import it.gov.pagopa.pu.sil.exception.common.IllegalStateBusinessException;
 import it.gov.pagopa.pu.sil.mapper.CartRequestMapper;
 import it.gov.pagopa.pu.sil.service.AuthorizationService;
-import it.gov.pagopa.pu.sil.util.Constants;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.Constants;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authorization.AuthorizationDeniedException;
@@ -23,7 +23,7 @@ import org.springframework.util.CollectionUtils;
 
 import java.util.*;
 
-import static it.gov.pagopa.pu.sil.util.Utilities.IUV_SEPARATOR;
+import static it.gov.pagopa.pu.sil.utils.Utilities.IUV_SEPARATOR;
 
 @Service
 public class DebtPositionCheckoutService {

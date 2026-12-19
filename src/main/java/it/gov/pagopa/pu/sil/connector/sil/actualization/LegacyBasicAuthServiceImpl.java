@@ -4,9 +4,9 @@ import it.gov.pagopa.sil.actualizationlegacy.dto.generated.Credentials;
 import it.gov.pagopa.sil.actualizationlegacy.dto.generated.Token;
 import it.gov.pagopa.pu.auth.dto.generated.UserInfo;
 import it.gov.pagopa.pu.sil.connector.sil.actualization.client.LegacyBasicAuthClient;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class LegacyBasicAuthServiceImpl implements LegacyBasicAuthService {
   private final LegacyBasicAuthClient legacyBasicAuthClient;
 

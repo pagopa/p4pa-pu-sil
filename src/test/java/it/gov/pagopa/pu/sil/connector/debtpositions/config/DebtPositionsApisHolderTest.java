@@ -2,56 +2,40 @@ package it.gov.pagopa.pu.sil.connector.debtpositions.config;
 
 import it.gov.pagopa.pu.sil.config.json.JsonConfig;
 import it.gov.pagopa.pu.sil.connector.BaseApiHolderTest;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.web.util.DefaultUriBuilderFactory;
-
-import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class DebtPositionsApisHolderTest extends BaseApiHolderTest {
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
   private DebtPositionsApisHolder apisHolder;
   private DebtPositionsApiClientConfig apiClientConfig;
 
   @BeforeEach
   void setUp() {
-    when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-    when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-
     apiClientConfig = DebtPositionsApiClientConfig.builder()
       .baseUrl("http://example.com")
       .maxAttempts(3)
+      .printBodyWhenError(true)
       .build();
-    apisHolder = new DebtPositionsApisHolder(apiClientConfig, restTemplateBuilderMock, new JsonConfig().objectMapperJackson3());
+    apisHolder = new DebtPositionsApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
 
-    verifyHttpClientErrorJsonBodyHandlerConfiguration(apisHolder.getInstallmentApi(null));
-  }
-
-  @AfterEach
-  void verifyNoMoreInteractions() {
-    Mockito.verifyNoMoreInteractions(
-      restTemplateBuilderMock,
-      restTemplateMock
-    );
+    verifyApplicationNameConfiguration(apisHolder.getInstallmentApi(null));
   }
 
   @Test
   void testRetryConfiguration() {
     assertRetry(apiClientConfig,
       accessToken -> apisHolder.getDebtPositionTypeOrgSearchControllerApi(accessToken)
-        .crudDebtPositionTypeOrgsFindByOrganizationIdAndCode(1L, "CODE"),
-      new ParameterizedTypeReference<>() {
-      }
+        .crudDebtPositionTypeOrgsFindByOrganizationIdAndCode(1L, "CODE"));
+  }
+
+  @Test
+  void testClientErrorHandling() {
+    assertClientErrorTranscodedWithoutRetry(accessToken -> apisHolder.getDebtPositionTypeOrgSearchControllerApi(accessToken)
+        .crudDebtPositionTypeOrgsFindByOrganizationIdAndCode(1L, "CODE")
     );
   }
 
@@ -60,8 +44,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getDebtPositionTypeOrgSearchControllerApi(accessToken)
         .crudDebtPositionTypeOrgsFindByOrganizationIdAndCode(1L, "CODE"),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -70,8 +52,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getDebtPositionTypeEntityControllerApi(accessToken)
         .crudGetDebtpositiontype("1"),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -80,8 +60,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getInstallmentApi(accessToken)
         .getInstallmentsByOrganizationIdAndNav(1L, "NAV", null),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -90,8 +68,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getInstallmentNoPiiSearchControllerApi(accessToken)
         .crudInstallmentsIsInstallmentExists(1L, "IUD", "IUV", "NAV", null),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -100,8 +76,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getDebtPositionApi(accessToken)
         .getDebtPositionByInstallmentId(1L),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -110,8 +84,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getDebtPositionSearchControllerApi(accessToken)
         .crudDebtPositionsFindByInstallmentId(1L),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 
@@ -120,8 +92,6 @@ class DebtPositionsApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getReceiptApi(accessToken)
         .getReceipt(1L),
-      new ParameterizedTypeReference<>() {
-      },
       apisHolder::unload);
   }
 

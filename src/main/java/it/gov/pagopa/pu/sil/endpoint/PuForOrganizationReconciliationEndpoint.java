@@ -21,11 +21,10 @@ import it.gov.pagopa.pu.sil.service.inbound.payments.exportfile.soap.PivotSILPre
 import it.gov.pagopa.pu.sil.service.inbound.payments.ingestionflowfile.IngestionFlowFileAuthorizationService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.ingestionflowfile.IngestionFlowFileProcessingStatusService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.queryassessments.soap.LegacyQueryAssessmentsService;
-import it.gov.pagopa.pu.sil.util.soap.SoapUtils;
+import it.gov.pagopa.pu.sil.utils.soap.SoapUtils;
 import it.veneto.regione.pagamenti.pivot.ente.*;
 import it.veneto.regione.pagamenti.pivot.ente.ppthead.IntestazionePPT;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.lang3.tuple.Triple;
 import org.springframework.ws.server.endpoint.annotation.Endpoint;
@@ -36,7 +35,6 @@ import org.springframework.ws.soap.SoapHeaderElement;
 import org.springframework.ws.soap.server.endpoint.annotation.SoapHeader;
 
 @Endpoint
-@Slf4j
 @RequiredArgsConstructor
 public class PuForOrganizationReconciliationEndpoint {
   public static final String NAMESPACE_URI = "http://www.regione.veneto.it/pagamenti/pivot/ente/";

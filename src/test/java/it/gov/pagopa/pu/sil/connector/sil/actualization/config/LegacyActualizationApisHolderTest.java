@@ -11,21 +11,14 @@ import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.web.util.DefaultUriBuilderFactory;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class LegacyActualizationApisHolderTest extends BaseApiHolderTest {
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
   private LegacyActualizationApisHolder apisHolder;
 
   @BeforeEach
-  void setUp() {
-    when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-    when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-    ActualizationApiClientConfig clientConfig = new ActualizationApiClientConfig();
-    apisHolder = new LegacyActualizationApisHolder(clientConfig, restTemplateBuilderMock);
+  void setUp() {    ActualizationApiClientConfig clientConfig = new ActualizationApiClientConfig();
+    apisHolder = new LegacyActualizationApisHolder(clientConfig, restClientBuilder);
   }
 
   @Test
@@ -33,7 +26,6 @@ class LegacyActualizationApisHolderTest extends BaseApiHolderTest {
     assertAuthenticationShouldBeSetInThreadSafeMode(
       accessToken -> apisHolder.getAmountUpdatesLegacyApi(accessToken, "http://example.com")
         .login(new Credentials()),
-      new ParameterizedTypeReference<>() {},
       apisHolder::unload,
       AUTH_TYPE.NO_AUTH);
   }

@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.sil.mapper.soap;
 import it.gov.pagopa.pu.processexecutions.dto.generated.ClassificationsExportFileFilter;
 import it.gov.pagopa.pu.processexecutions.dto.generated.ClassificationsExportFileRequestDTO;
 import it.gov.pagopa.pu.processexecutions.dto.generated.LocalDateIntervalFilter;
-import it.gov.pagopa.pu.sil.util.ConversionUtils;
+import it.gov.pagopa.pu.sil.utils.ConversionUtils;
 import it.veneto.regione.pagamenti.pivot.ente.IdUnivocoRendicontazioneType;
 import it.veneto.regione.pagamenti.pivot.ente.IdUnivocoVersamentoType;
 import it.veneto.regione.pagamenti.pivot.ente.PivotSILPrenotaExportFlussoRiconciliazione;

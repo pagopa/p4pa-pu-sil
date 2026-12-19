@@ -6,16 +6,14 @@ import it.gov.pagopa.pu.sil.connector.debtpositions.DebtPositionTypeService;
 import it.gov.pagopa.pu.sil.dto.generated.InstantPaymentRequest;
 import it.gov.pagopa.pu.sil.dto.generated.PaymentDTO;
 import it.gov.pagopa.pu.sil.dto.generated.TransferDTO;
-import it.gov.pagopa.pu.sil.util.Constants;
-import it.gov.pagopa.pu.sil.util.Utilities;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
+import it.gov.pagopa.pu.sil.utils.Constants;
+import it.gov.pagopa.pu.sil.utils.Utilities;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
 
-@Slf4j
-@Component
+@Service
 public class InstantPaymentMapper {
   private final DebtPositionTypeService debtPositionTypeService;
   private final TransferMapper transferMapper;

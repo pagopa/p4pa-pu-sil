@@ -2,13 +2,11 @@ package it.gov.pagopa.pu.sil.exception.soap;
 
 import it.gov.pagopa.pu.sil.enums.SilFaults;
 import it.gov.pagopa.pu.sil.exception.soap.transcoder.BaseSoapExceptionTranscoder;
-import it.gov.pagopa.pu.sil.util.Utilities;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.sil.utils.Utilities;
 
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 
-@Slf4j
 public abstract class BaseSoapExceptionHandler<F> {
 
   private final BaseSoapExceptionTranscoder soapExceptionTranscoder;

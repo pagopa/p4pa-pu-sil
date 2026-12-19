@@ -1,9 +1,9 @@
 package it.gov.pagopa.pu.sil.service;
 
 import it.gov.pagopa.pu.sil.exception.common.InvalidValueException;
-import it.gov.pagopa.pu.sil.util.ConversionUtils;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.ConversionUtils;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.veneto.regione.pagamenti.ente.PaaSILAutorizzaImportFlusso;
 import it.veneto.regione.schemas._2012.pagamenti.ente.*;
 import jakarta.xml.bind.UnmarshalException;

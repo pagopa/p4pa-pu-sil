@@ -4,9 +4,9 @@ import it.gov.pagopa.sil.paymentnotification.dto.generated.PaymentNotificationRe
 import it.gov.pagopa.pu.auth.dto.generated.UserInfo;
 import it.gov.pagopa.pu.organization.dto.generated.OrgSilServiceDTO;
 import it.gov.pagopa.pu.sil.connector.sil.paymentnotification.client.NativePaymentNotificationClient;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class NativePaymentNotificationServiceImpl implements NativePaymentNotificationService {
   private final NativePaymentNotificationClient nativePaymentNotificationClient;
 

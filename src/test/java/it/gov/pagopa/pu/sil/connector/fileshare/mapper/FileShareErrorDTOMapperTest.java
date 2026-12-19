@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.sil.connector.fileshare.mapper;
 import it.gov.pagopa.pu.fileshare.dto.generated.FileshareErrorDTO;
 import it.gov.pagopa.pu.sil.config.rest.PuErrorDTO;
 import it.gov.pagopa.pu.sil.dto.generated.ErrorFieldDTO;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

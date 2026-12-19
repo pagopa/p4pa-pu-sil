@@ -12,7 +12,7 @@ import it.gov.pagopa.pu.sil.config.json.jackson3.JsonDeserializationJackson3Prob
 import it.gov.pagopa.pu.sil.config.json.jackson3.LocalDateTimeToOffsetDateTimeJackson3Deserializer;
 import it.gov.pagopa.pu.sil.config.json.jackson3.LocalDateTimeToOffsetDateTimeJackson3Serializer;
 import it.gov.pagopa.pu.sil.config.json.jackson3.OffsetDateTimeToLocalDateTimeJackson3Deserializer;
-import it.gov.pagopa.pu.sil.util.Constants;
+import it.gov.pagopa.pu.sil.utils.Constants;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

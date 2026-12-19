@@ -12,13 +12,12 @@ import it.gov.pagopa.pu.sil.service.AuthorizationService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.DebtPositionCheckoutService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.AbstractDebtorQueryPaymentService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.receipt.ReceiptService;
-import it.gov.pagopa.pu.sil.util.ByteArrayDataSource;
-import it.gov.pagopa.pu.sil.util.ConversionUtils;
+import it.gov.pagopa.pu.sil.utils.ByteArrayDataSource;
+import it.gov.pagopa.pu.sil.utils.ConversionUtils;
 import it.veneto.regione.pagamenti.ente.PaaSILChiediStoricoPagamenti;
 import it.veneto.regione.pagamenti.ente.PaaSILChiediStoricoPagamentiRisposta;
 import it.veneto.regione.pagamenti.ente.PaaSILStoricoPagamenti;
 import jakarta.activation.DataHandler;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -28,7 +27,6 @@ import java.util.Objects;
 import java.util.Optional;
 
 @Service
-@Slf4j
 public class PaaSILChiediStoricoPagamentiService extends AbstractDebtorQueryPaymentService<PaaSILChiediStoricoPagamenti, PaaSILChiediStoricoPagamentiRisposta> {
 
   private final ReceiptService receiptService;

@@ -3,9 +3,9 @@ package it.gov.pagopa.pu.sil.mapper;
 import it.gov.pagopa.pu.sil.dto.generated.ActualizationResultDTO;
 import it.gov.pagopa.sil.actualization.dto.generated.UpdatedPayment;
 import it.gov.pagopa.sil.actualizationlegacy.dto.generated.PagamentoAggiornato;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class AmountUpdatesMapper {
 
   private final BalanceMapper balanceMapper;

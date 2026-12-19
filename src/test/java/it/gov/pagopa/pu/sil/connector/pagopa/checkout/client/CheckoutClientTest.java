@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.sil.connector.pagopa.checkout.client;
 
 import it.gov.pagopa.nodo.checkout.dto.generated.CartRequest;
 import it.gov.pagopa.pu.sil.connector.pagopa.checkout.config.CheckoutApiClientConfig;
-import it.gov.pagopa.pu.sil.util.StatusModifyingClientHttpResponseWrapper;
+import it.gov.pagopa.pu.sil.utils.StatusModifyingClientHttpResponseWrapper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,8 +30,6 @@ import static org.mockito.Mockito.mock;
 @ExtendWith(MockitoExtension.class)
 class CheckoutClientTest {
 
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
   @Mock
   private RestTemplate restTemplateMock;
@@ -43,7 +41,7 @@ class CheckoutClientTest {
     CheckoutApiClientConfig apiClientConfig = new CheckoutApiClientConfig();
     apiClientConfig.setBaseUrl("http://example.com");
     Mockito.when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-    checkoutClient = new CheckoutClient(apiClientConfig, restTemplateBuilderMock);
+    checkoutClient = new CheckoutClient(apiClientConfig, restClientBuilder);
   }
 
   @AfterEach
