@@ -14,8 +14,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class LegacyPaymentNotificationApisHolder {
-  private final PaymentNotificationApiClientConfig clientConfig;
-  private final RestTemplate restTemplate;
+  private final RestClient restClient;
   private final Map<String, DefaultApi> legacyPaymentNotificationApisMap = new ConcurrentHashMap<>();
   private final ThreadLocal<String> bearerTokenHolder = new ThreadLocal<>();
 
@@ -23,12 +22,8 @@ public class LegacyPaymentNotificationApisHolder {
     PaymentNotificationApiClientConfig clientConfig,
     RestClient.Builder restClientBuilder,
     JsonMapper jsonMapper) {
-    this.restTemplate = restTemplateBuilder.build();
-    this.clientConfig = clientConfig;
-
-    restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "SIL-PAYMENT-NOTIFICATION-LEGACY", clientConfig.isPrintBodyWhenError(),
-      PaymentNotificationError.class, (PaymentNotificationError t) -> t.getCode().getValue(), PaymentNotificationError::getMessage)
-    );
+    this.restClient = clientConfig.buildRestClient(restClientBuilder, new HttpClientErrorJsonBodyHandler<>(jsonMapper, "SIL-PAYMENT-NOTIFICATION-LEGACY",
+      PaymentNotificationError.class, (PaymentNotificationError t) -> t.getCode().getValue(), PaymentNotificationError::getMessage));
   }
 
   @PreDestroy
@@ -39,11 +34,9 @@ public class LegacyPaymentNotificationApisHolder {
   public DefaultApi getPaymentNotificationLegacyApi(String accessToken, String serviceUrl) {
     bearerTokenHolder.set(accessToken);
     return legacyPaymentNotificationApisMap.computeIfAbsent(serviceUrl, url -> {
-      ApiClient apiClient = new ApiClient(restTemplate);
+      ApiClient apiClient = new ApiClient(restClient);
       apiClient.setBasePath(serviceUrl);
       apiClient.setBearerToken(bearerTokenHolder::get);
-      apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-      apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
       return new DefaultApi(apiClient);
     });
   }

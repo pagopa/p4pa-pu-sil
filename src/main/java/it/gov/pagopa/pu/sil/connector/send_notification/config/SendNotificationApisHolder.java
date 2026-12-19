@@ -1,9 +1,9 @@
 package it.gov.pagopa.pu.sil.connector.send_notification.config;
 
-import it.gov.pagopa.pu.sendnotification.generated.ApiClient;
 import it.gov.pagopa.pu.sendnotification.client.generated.NotificationApi;
 import it.gov.pagopa.pu.sendnotification.client.generated.SendApi;
 import it.gov.pagopa.pu.sendnotification.dto.generated.SendNotificationErrorDTO;
+import it.gov.pagopa.pu.sendnotification.generated.ApiClient;
 import it.gov.pagopa.pu.sil.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.pu.sil.connector.send_notification.mapper.SendNotificationErrorDTOMapper;
 import jakarta.annotation.PreDestroy;
@@ -24,14 +24,12 @@ public class SendNotificationApisHolder {
     RestClient.Builder restClientBuilder,
     JsonMapper jsonMapper
   ) {
-    RestTemplate restTemplate = restTemplateBuilder.build();
-    ApiClient apiClient = new ApiClient(restTemplate);
+    RestClient restClient = clientConfig.buildRestClient(restClientBuilder, new HttpClientErrorJsonBodyHandler<>(jsonMapper, "SEND_NOTIFICATION",
+      SendNotificationErrorDTO.class, SendNotificationErrorDTOMapper::map));
+
+    ApiClient apiClient = new ApiClient(restClient);
     apiClient.setBasePath(clientConfig.getBaseUrl());
     apiClient.setBearerToken(bearerTokenHolder::get);
-    apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-    apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
-    restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "SEND_NOTIFICATION", clientConfig.isPrintBodyWhenError(),
-      SendNotificationErrorDTO.class, SendNotificationErrorDTOMapper::map));
 
     this.notificationApi = new NotificationApi(apiClient);
     this.sendApi = new SendApi(apiClient);

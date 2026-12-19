@@ -7,12 +7,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class WorkflowApisHolderTest extends BaseApiHolderTest {
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
   private WorkflowApisHolder apisHolder;
   private WorkflowApiClientConfig apiClientConfig;
@@ -33,17 +29,13 @@ class WorkflowApisHolderTest extends BaseApiHolderTest {
   void testRetryConfiguration() {
     assertRetry(apiClientConfig,
       accessToken -> apisHolder.getWorkflowApi(accessToken)
-        .waitWorkflowCompletion("1234", 1, 1000),
-      new ParameterizedTypeReference<>() {
-      });
+        .waitWorkflowCompletion("1234", 1, 1000));
   }
 
   @Test
   void testClientErrorHandling() {
     assertClientErrorTranscodedWithoutRetry(accessToken -> apisHolder.getWorkflowApi(accessToken)
-        .waitWorkflowCompletion("1234", 1, 1000),
-      new ParameterizedTypeReference<>() {
-      }
+        .waitWorkflowCompletion("1234", 1, 1000)
     );
   }
 

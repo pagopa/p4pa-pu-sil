@@ -8,12 +8,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class LegacyPaymentNotificationApisHolderTest extends BaseApiHolderTest {
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
   private LegacyPaymentNotificationApisHolder apisHolder;
   private PaymentNotificationApiClientConfig apiClientConfig;
@@ -30,18 +26,13 @@ class LegacyPaymentNotificationApisHolderTest extends BaseApiHolderTest {
     verifyApplicationNameConfiguration(apisHolder.getPaymentNotificationLegacyApi(null, "http://serviceexample.com"));
   }
 
-  @AfterEach
-  void verifyNoMoreInteractions() {
-    Mockito.verifyNoMoreInteractions(restTemplateBuilderMock, restTemplateMock);
-  }
-
   @Test
   void testRetryConfiguration() {
     assertRetry(apiClientConfig,
       accessToken -> {
         apisHolder.getPaymentNotificationLegacyApi(accessToken, "http://example.com")
           .paymentNotification(new PaymentNotification("RT123", "OK"));
-        return voidMock;
+        return null;
       });
   }
 
@@ -50,7 +41,7 @@ class LegacyPaymentNotificationApisHolderTest extends BaseApiHolderTest {
     assertClientErrorTranscodedWithoutRetry(accessToken -> {
         apisHolder.getPaymentNotificationLegacyApi(accessToken, "http://example.com")
           .paymentNotification(new PaymentNotification("RT123", "OK"));
-        return voidMock;
+        return null;
       }
     );
   }
@@ -61,9 +52,8 @@ class LegacyPaymentNotificationApisHolderTest extends BaseApiHolderTest {
       accessToken -> {
         apisHolder.getPaymentNotificationLegacyApi(accessToken, "http://example.com")
           .paymentNotification(new PaymentNotification("RT123", "OK"));
-        return voidMock;
+        return null;
       },
-      apisHolder::unload,
-      AUTH_TYPE.NO_AUTH);
+      apisHolder::unload);
   }
 }

@@ -8,12 +8,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class SendNotificationApisHolderTest  extends BaseApiHolderTest {
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
   private SendNotificationApisHolder apisHolder;
   private SendNotificationApiClientConfig apiClientConfig;
@@ -34,17 +30,13 @@ class SendNotificationApisHolderTest  extends BaseApiHolderTest {
   void testRetryConfiguration() {
     assertRetry(apiClientConfig,
       accessToken -> apisHolder.getNotificationApi(accessToken)
-        .createSendNotification(new CreateNotificationRequest()),
-      new ParameterizedTypeReference<>() {
-      });
+        .createSendNotification(new CreateNotificationRequest()));
   }
 
   @Test
   void testClientErrorHandling() {
     assertClientErrorTranscodedWithoutRetry(accessToken -> apisHolder.getNotificationApi(accessToken)
-        .createSendNotification(new CreateNotificationRequest()),
-      new ParameterizedTypeReference<>() {
-      }
+        .createSendNotification(new CreateNotificationRequest())
     );
   }
 

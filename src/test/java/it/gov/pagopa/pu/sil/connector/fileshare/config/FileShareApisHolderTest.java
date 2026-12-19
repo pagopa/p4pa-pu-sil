@@ -7,12 +7,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class FileShareApisHolderTest extends BaseApiHolderTest {
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
   private FileShareApisHolder apisHolder;
   private FileShareApiClientConfig apiClientConfig;
@@ -33,17 +29,13 @@ class FileShareApisHolderTest extends BaseApiHolderTest {
   void testRetryConfiguration() {
     assertRetry(apiClientConfig,
       accessToken -> apisHolder.getReceiptApi(accessToken)
-        .downloadRt(1L, 1L),
-      new ParameterizedTypeReference<>() {
-      });
+        .downloadRt(1L, 1L));
   }
 
   @Test
   void testClientErrorHandling() {
     assertClientErrorTranscodedWithoutRetry(accessToken -> apisHolder.getReceiptApi(accessToken)
-        .downloadRt(1L, 1L),
-      new ParameterizedTypeReference<>() {
-      }
+        .downloadRt(1L, 1L)
     );
   }
 

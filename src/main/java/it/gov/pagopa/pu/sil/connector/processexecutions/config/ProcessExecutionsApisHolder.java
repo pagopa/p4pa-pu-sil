@@ -1,11 +1,11 @@
 package it.gov.pagopa.pu.sil.connector.processexecutions.config;
 
-import it.gov.pagopa.pu.processexecutions.generated.ApiClient;
 import it.gov.pagopa.pu.processexecutions.client.generated.ExportFileControllerApi;
 import it.gov.pagopa.pu.processexecutions.client.generated.ExportFileEntityControllerApi;
 import it.gov.pagopa.pu.processexecutions.client.generated.IngestionFlowFileControllerApi;
 import it.gov.pagopa.pu.processexecutions.client.generated.IngestionFlowFileEntityControllerApi;
 import it.gov.pagopa.pu.processexecutions.dto.generated.ProcessExecutionsErrorDTO;
+import it.gov.pagopa.pu.processexecutions.generated.ApiClient;
 import it.gov.pagopa.pu.sil.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.pu.sil.connector.processexecutions.mapper.ProcessExecutionsErrorDTOMapper;
 import jakarta.annotation.PreDestroy;
@@ -28,14 +28,12 @@ public class ProcessExecutionsApisHolder {
     RestClient.Builder restClientBuilder,
     JsonMapper jsonMapper
   ) {
-    RestTemplate restTemplate = restTemplateBuilder.build();
-    ApiClient apiClient = new ApiClient(restTemplate);
+    RestClient restClient = clientConfig.buildRestClient(restClientBuilder, new HttpClientErrorJsonBodyHandler<>(jsonMapper, "PROCESS-EXECUTIONS",
+      ProcessExecutionsErrorDTO.class, ProcessExecutionsErrorDTOMapper::map));
+
+    ApiClient apiClient = new ApiClient(restClient);
     apiClient.setBasePath(clientConfig.getBaseUrl());
     apiClient.setBearerToken(bearerTokenHolder::get);
-    apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-    apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
-    restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "PROCESS-EXECUTIONS", clientConfig.isPrintBodyWhenError(),
-      ProcessExecutionsErrorDTO.class, ProcessExecutionsErrorDTOMapper::map));
 
     this.ingestionFlowFileControllerApi = new IngestionFlowFileControllerApi(apiClient);
     this.ingestionFlowFileEntityControllerApi = new IngestionFlowFileEntityControllerApi(apiClient);

@@ -7,12 +7,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class ClassificationApisHolderTest extends BaseApiHolderTest {
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
   private ClassificationApisHolder apisHolder;
   private ClassificationApiClientConfig apiClientConfig;
@@ -33,17 +29,13 @@ class ClassificationApisHolderTest extends BaseApiHolderTest {
   void testRetryConfiguration() {
     assertRetry(apiClientConfig,
       accessToken -> apisHolder.getAssessmentsBalanceViewSearchControllerApi(accessToken)
-        .crudAssessmentsBalanceViewFindClosedByOrganizationIdAndIuf(1L, "IUF1"),
-      new ParameterizedTypeReference<>() {
-      });
+        .crudAssessmentsBalanceViewFindClosedByOrganizationIdAndIuf(1L, "IUF1"));
   }
 
   @Test
   void testClientErrorHandling() {
     assertClientErrorTranscodedWithoutRetry(accessToken -> apisHolder.getAssessmentsBalanceViewSearchControllerApi(accessToken)
-        .crudAssessmentsBalanceViewFindClosedByOrganizationIdAndIuf(1L, "IUF1"),
-      new ParameterizedTypeReference<>() {
-      }
+        .crudAssessmentsBalanceViewFindClosedByOrganizationIdAndIuf(1L, "IUF1")
     );
   }
 

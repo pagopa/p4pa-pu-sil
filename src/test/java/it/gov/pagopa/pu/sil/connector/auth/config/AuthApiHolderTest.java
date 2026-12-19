@@ -7,12 +7,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class AuthApiHolderTest extends BaseApiHolderTest {
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
   private AuthApisHolder apisHolder;
   private AuthApiClientConfig apiClientConfig;
@@ -33,17 +29,13 @@ class AuthApiHolderTest extends BaseApiHolderTest {
   void testRetryConfiguration() {
     assertRetry(apiClientConfig,
       apiKey -> apisHolder.getAuthnApi(apiKey)
-        .getUserInfo(),
-      new ParameterizedTypeReference<>() {
-      });
+        .getUserInfo());
   }
 
   @Test
   void testClientErrorHandling() {
     assertClientErrorTranscodedWithoutRetry(apiKey -> apisHolder.getAuthnApi(apiKey)
-        .getUserInfo(),
-      new ParameterizedTypeReference<>() {
-      }
+        .getUserInfo()
     );
   }
 

@@ -1,11 +1,11 @@
 package it.gov.pagopa.pu.sil.connector.sil.actualization.config;
 
-import it.gov.pagopa.sil.actualization.generated.ApiClient;
-import it.gov.pagopa.sil.actualization.client.generated.DefaultApi;
-import it.gov.pagopa.sil.actualization.dto.generated.Error;
 import it.gov.pagopa.pu.sil.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.pu.sil.config.rest.agid.AgidDataIntegrityInterceptor;
 import it.gov.pagopa.pu.sil.config.rest.agid.PuIntegrityDataConfig;
+import it.gov.pagopa.sil.actualization.client.generated.DefaultApi;
+import it.gov.pagopa.sil.actualization.dto.generated.Error;
+import it.gov.pagopa.sil.actualization.generated.ApiClient;
 import jakarta.annotation.PreDestroy;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -16,8 +16,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class ActualizationApisHolder {
-  private final ActualizationApiClientConfig clientConfig;
-  private final RestTemplate restTemplate;
+  private final RestClient restClient;
   private final Map<String, DefaultApi> actualizationApisMap = new ConcurrentHashMap<>();
   private final ThreadLocal<String> bearerTokenHolder = new ThreadLocal<>();
 
@@ -27,12 +26,9 @@ public class ActualizationApisHolder {
     RestClient.Builder restClientBuilder,
     JsonMapper jsonMapper
   ) {
-    this.restTemplate = restTemplateBuilder.build();
-    this.clientConfig = clientConfig;
+    restClientBuilder.requestInterceptors(interceptors -> interceptors.add(new AgidDataIntegrityInterceptor(puIntegrityDataConfig)));
 
-    restTemplate.getInterceptors().add(new AgidDataIntegrityInterceptor(puIntegrityDataConfig));
-
-    restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "SIL-ACTUALIZATION", clientConfig.isPrintBodyWhenError(),
+    this.restClient = clientConfig.buildRestClient(restClientBuilder, new HttpClientErrorJsonBodyHandler<>(jsonMapper, "SIL-ACTUALIZATION",
       Error.class, Error::getCode, Error::getMessage)
     );
   }
@@ -45,11 +41,9 @@ public class ActualizationApisHolder {
   public DefaultApi getActualizationNativeApi(String accessToken, String serviceUrl) {
     bearerTokenHolder.set(accessToken);
     return actualizationApisMap.computeIfAbsent(serviceUrl, url -> {
-      ApiClient apiClient = new ApiClient(restTemplate);
+      ApiClient apiClient = new ApiClient(restClient);
       apiClient.setBasePath(serviceUrl);
       apiClient.setBearerToken(bearerTokenHolder::get);
-      apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-      apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
       return new DefaultApi(apiClient);
     });
   }

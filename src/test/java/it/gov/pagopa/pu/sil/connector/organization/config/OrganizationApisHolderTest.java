@@ -7,12 +7,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class OrganizationApisHolderTest extends BaseApiHolderTest {
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
   private OrganizationApisHolder apisHolder;
   private OrganizationApiClientConfig apiClientConfig;
@@ -33,18 +29,13 @@ class OrganizationApisHolderTest extends BaseApiHolderTest {
   void testRetryConfiguration() {
     assertRetry(apiClientConfig,
       accessToken -> apisHolder.getOrganizationSearchControllerApi(accessToken)
-        .crudOrganizationsFindByIpaCode("ORGIPACODE"),
-      new ParameterizedTypeReference<>() {
-      });
+        .crudOrganizationsFindByIpaCode("ORGIPACODE"));
   }
 
   @Test
   void testClientErrorHandling() {
     assertClientErrorTranscodedWithoutRetry(accessToken -> apisHolder.getOrganizationSearchControllerApi(accessToken)
-        .crudOrganizationsFindByIpaCode("ORGIPACODE"),
-      new ParameterizedTypeReference<>() {
-      }
-    );
+        .crudOrganizationsFindByIpaCode("ORGIPACODE"));
   }
 
   @Test

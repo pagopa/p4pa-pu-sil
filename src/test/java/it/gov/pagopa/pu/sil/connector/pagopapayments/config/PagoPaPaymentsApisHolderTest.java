@@ -7,21 +7,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.mockito.Mockito.when;
-
 @ExtendWith(MockitoExtension.class)
 class PagoPaPaymentsApisHolderTest extends BaseApiHolderTest {
-	@Mock
-	private RestTemplateBuilder restTemplateBuilderMock;
 
 	private PagoPaPaymentsApisHolder apisHolder;
   private PagoPaPaymentsApiClientConfig apiClientConfig;
 
 	@BeforeEach
 	void setUp() {
-		when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-		when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-
     apiClientConfig = PagoPaPaymentsApiClientConfig.builder()
 				.baseUrl("http://example.com")
       .maxAttempts(3)
@@ -31,31 +24,20 @@ class PagoPaPaymentsApisHolderTest extends BaseApiHolderTest {
     verifyApplicationNameConfiguration(apisHolder.getPrintPaymentNoticeApi(null));
 	}
 
-	@AfterEach
-	void tearDown() {
-		Mockito.verifyNoMoreInteractions(
-			restTemplateBuilderMock,
-			restTemplateMock
-		);
-	}
-
   @Test
   void testRetryConfiguration() {
     assertRetry(apiClientConfig,
       accessToken ->
         apisHolder.getPrintPaymentNoticeApi(accessToken)
-          .getSignedUrl(1L, "folderId"),
-      new ParameterizedTypeReference<>() {
-      });
+          .getSignedUrl(1L, "folderId")
+    );
   }
 
   @Test
   void testClientErrorHandling() {
     assertClientErrorTranscodedWithoutRetry(accessToken ->
         apisHolder.getPrintPaymentNoticeApi(accessToken)
-          .getSignedUrl(1L, "folderId"),
-      new ParameterizedTypeReference<>() {
-      }
+          .getSignedUrl(1L, "folderId")
     );
   }
 
@@ -65,7 +47,6 @@ class PagoPaPaymentsApisHolderTest extends BaseApiHolderTest {
 				accessToken ->
 					apisHolder.getPrintPaymentNoticeApi(accessToken)
             .getSignedUrl(1L, "folderId"),
-				new ParameterizedTypeReference<>() {},
 				apisHolder::unload);
 	}
 }

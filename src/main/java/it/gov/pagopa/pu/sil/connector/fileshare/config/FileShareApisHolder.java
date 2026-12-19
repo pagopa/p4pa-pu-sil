@@ -1,8 +1,8 @@
 package it.gov.pagopa.pu.sil.connector.fileshare.config;
 
-import it.gov.pagopa.pu.fileshare.generated.ApiClient;
 import it.gov.pagopa.pu.fileshare.client.generated.ReceiptApi;
 import it.gov.pagopa.pu.fileshare.dto.generated.FileshareErrorDTO;
+import it.gov.pagopa.pu.fileshare.generated.ApiClient;
 import it.gov.pagopa.pu.sil.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.pu.sil.connector.fileshare.mapper.FileShareErrorDTOMapper;
 import jakarta.annotation.PreDestroy;
@@ -22,14 +22,12 @@ public class FileShareApisHolder {
     RestClient.Builder restClientBuilder,
     JsonMapper jsonMapper
   ) {
-    RestTemplate restTemplate = restTemplateBuilder.build();
-    ApiClient apiClient = new ApiClient(restTemplate);
+    RestClient restClient = clientConfig.buildRestClient(restClientBuilder, new HttpClientErrorJsonBodyHandler<>(jsonMapper, "FILE-SHARE",
+      FileshareErrorDTO.class, FileShareErrorDTOMapper::map));
+
+    ApiClient apiClient = new ApiClient(restClient);
     apiClient.setBasePath(clientConfig.getBaseUrl());
     apiClient.setBearerToken(bearerTokenHolder::get);
-    apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-    apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
-    restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "FILE-SHARE", clientConfig.isPrintBodyWhenError(),
-      FileshareErrorDTO.class, FileShareErrorDTOMapper::map));
 
     this.receiptApi = new ReceiptApi(apiClient);
   }

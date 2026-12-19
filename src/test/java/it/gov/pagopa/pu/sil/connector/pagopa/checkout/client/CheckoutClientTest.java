@@ -30,8 +30,6 @@ import static org.mockito.Mockito.mock;
 @ExtendWith(MockitoExtension.class)
 class CheckoutClientTest {
 
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
   @Mock
   private RestTemplate restTemplateMock;
