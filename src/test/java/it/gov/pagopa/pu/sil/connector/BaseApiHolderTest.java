@@ -39,6 +39,7 @@ public abstract class BaseApiHolderTest {
 
   protected final RestClient.Builder restClientBuilder = Mockito.spy(RestClient.builder());
   protected final MockRestServiceServer server = MockRestServiceServer.bindTo(restClientBuilder).ignoreExpectOrder(true).build();
+  protected int expectedRequestInterceptorCounts = 1;
 
   @AfterEach
   void clear() {
@@ -58,9 +59,9 @@ public abstract class BaseApiHolderTest {
     HttpClientErrorJsonBodyHandler<?> errorHandler = handlerCaptor.getValue();
 
     ArgumentCaptor<Consumer<List<ClientHttpRequestInterceptor>>> interceptorsCaptor = ArgumentCaptor.forClass(Consumer.class);
-    Mockito.verify(restClientBuilder).requestInterceptors(interceptorsCaptor.capture());
+    Mockito.verify(restClientBuilder, Mockito.times(expectedRequestInterceptorCounts)).requestInterceptors(interceptorsCaptor.capture());
     List<ClientHttpRequestInterceptor> interceptors = new ArrayList<>();
-    interceptorsCaptor.getValue().accept(interceptors);
+    interceptorsCaptor.getAllValues().getLast().accept(interceptors);
     BodyPrinterWhenErrorInterceptor bodyPrinter = interceptors.stream()
       .filter(BodyPrinterWhenErrorInterceptor.class::isInstance)
       .map(BodyPrinterWhenErrorInterceptor.class::cast)
@@ -102,10 +103,7 @@ public abstract class BaseApiHolderTest {
       .mapToObj(i -> "accessToken" + i)
       .toList();
 
-    accessTokens.forEach(accessToken -> server
-      .expect(ExpectedCount.once(), anything())
-      .andExpect(header(authHeader, (authType == AUTH_TYPE.BEARER ? "Bearer " : "") + accessToken))
-      .andRespond(MockRestResponseCreators.withNoContent()));
+    configureServerExpectations(authType, authHeader, accessTokens);
 
     try (ExecutorService executorService = Executors.newFixedThreadPool(10)) {
       executorService.invokeAll(accessTokens.stream()
@@ -123,6 +121,13 @@ public abstract class BaseApiHolderTest {
     apiUnloader.run();
 
     server.verify();
+  }
+
+  protected void configureServerExpectations(AUTH_TYPE authType, String authHeader, List<String> accessTokens) {
+    accessTokens.forEach(accessToken -> server
+      .expect(ExpectedCount.once(), anything())
+      .andExpect(header(authHeader, (authType == AUTH_TYPE.BEARER ? "Bearer " : "") + accessToken))
+      .andRespond(MockRestResponseCreators.withNoContent()));
   }
 
   /**

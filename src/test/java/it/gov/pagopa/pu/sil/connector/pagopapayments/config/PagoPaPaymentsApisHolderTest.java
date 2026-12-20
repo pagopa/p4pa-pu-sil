@@ -10,19 +10,20 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 class PagoPaPaymentsApisHolderTest extends BaseApiHolderTest {
 
-	private PagoPaPaymentsApisHolder apisHolder;
+  private PagoPaPaymentsApisHolder apisHolder;
   private PagoPaPaymentsApiClientConfig apiClientConfig;
 
-	@BeforeEach
-	void setUp() {
+  @BeforeEach
+  void setUp() {
     apiClientConfig = PagoPaPaymentsApiClientConfig.builder()
-				.baseUrl("http://example.com")
+      .baseUrl("http://example.com")
       .maxAttempts(3)
-				.build();
-		apisHolder = new PagoPaPaymentsApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
+      .printBodyWhenError(true)
+      .build();
+    apisHolder = new PagoPaPaymentsApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
 
     verifyApplicationNameConfiguration(apisHolder.getPrintPaymentNoticeApi(null));
-	}
+  }
 
   @Test
   void testRetryConfiguration() {
@@ -36,17 +37,17 @@ class PagoPaPaymentsApisHolderTest extends BaseApiHolderTest {
   @Test
   void testClientErrorHandling() {
     assertClientErrorTranscodedWithoutRetry(accessToken ->
-        apisHolder.getPrintPaymentNoticeApi(accessToken)
-          .getSignedUrl(1L, "folderId")
+      apisHolder.getPrintPaymentNoticeApi(accessToken)
+        .getSignedUrl(1L, "folderId")
     );
   }
 
-	@Test
-	void whenGetSignedUrlApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
-		assertAuthenticationShouldBeSetInThreadSafeMode(
-				accessToken ->
-					apisHolder.getPrintPaymentNoticeApi(accessToken)
-            .getSignedUrl(1L, "folderId"),
-				apisHolder::unload);
-	}
+  @Test
+  void whenGetSignedUrlApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
+    assertAuthenticationShouldBeSetInThreadSafeMode(
+      accessToken ->
+        apisHolder.getPrintPaymentNoticeApi(accessToken)
+          .getSignedUrl(1L, "folderId"),
+      apisHolder::unload);
+  }
 }

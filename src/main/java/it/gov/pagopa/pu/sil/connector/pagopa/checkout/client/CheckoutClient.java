@@ -6,7 +6,7 @@ import it.gov.pagopa.nodo.checkout.generated.ApiClient;
 import it.gov.pagopa.pu.sil.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.pu.sil.connector.pagopa.checkout.config.CheckoutApiClientConfig;
 import it.gov.pagopa.pu.sil.utils.StatusModifyingClientHttpResponseWrapper;
-import lombok.extern.slf4j.Slf4j;
+import lombok.Getter;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +21,7 @@ import java.net.HttpURLConnection;
 import java.net.URI;
 
 @Service
-@Slf4j
+@Getter
 public class CheckoutClient {
 
   private final DefaultApi checkoutApiClient;
