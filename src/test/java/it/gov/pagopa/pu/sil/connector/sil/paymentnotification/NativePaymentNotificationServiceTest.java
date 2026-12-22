@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.sil.connector.sil.paymentnotification;
 import it.gov.pagopa.pu.auth.dto.generated.UserInfo;
 import it.gov.pagopa.pu.organization.dto.generated.OrgSilServiceDTO;
 import it.gov.pagopa.pu.sil.connector.sil.paymentnotification.client.NativePaymentNotificationClient;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.gov.pagopa.sil.paymentnotification.dto.generated.PaymentNotificationRequest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

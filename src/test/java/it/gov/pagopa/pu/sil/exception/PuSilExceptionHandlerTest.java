@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.sil.exception;
 import it.gov.pagopa.pu.processexecutions.dto.generated.ProcessExecutionsErrorDTO;
 import it.gov.pagopa.pu.sil.exception.common.CommonExceptionHandlerTest;
 import it.gov.pagopa.pu.sil.exception.common.InvalidValueException;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;

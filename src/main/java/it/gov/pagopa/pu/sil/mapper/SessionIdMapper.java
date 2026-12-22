@@ -3,8 +3,8 @@ package it.gov.pagopa.pu.sil.mapper;
 import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentDTO;
 import it.gov.pagopa.pu.sil.exception.common.InvalidValueException;
-import it.gov.pagopa.pu.sil.util.Constants;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.Constants;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 

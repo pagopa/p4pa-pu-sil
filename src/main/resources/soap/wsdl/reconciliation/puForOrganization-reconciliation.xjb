@@ -13,7 +13,7 @@
     <jaxb:bindings schemaLocation="puForOrganization-reconciliation.wsdl" node="/wsdl:definitions/wsdl:types/xs:schema[@targetNamespace='http://www.regione.veneto.it/pagamenti/pivot/ente/']">
         <jaxb:globalBindings>
             <xjc:simple />
-            <xjc:javaType name="java.lang.String" xmlType="xs:string" adapter="it.gov.pagopa.pu.sil.util.soap.TrimStringXmlAdapter"/>
+            <xjc:javaType name="java.lang.String" xmlType="xs:string" adapter="it.gov.pagopa.pu.sil.utils.soap.TrimStringXmlAdapter"/>
         </jaxb:globalBindings>
     </jaxb:bindings>
 

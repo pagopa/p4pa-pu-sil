@@ -10,8 +10,8 @@ import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.DebtPositionIn
 import it.gov.pagopa.pu.sil.service.inbound.payments.immediatepayments.PaymentRequestMappingResult;
 import it.gov.pagopa.pu.sil.service.inbound.payments.immediatepayments.soap.ValidationService;
 import it.gov.pagopa.pu.sil.service.JAXBTransformService;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.veneto.regione.pagamenti.ente.PaaSILInviaDovuti;
 import it.veneto.regione.schemas._2012.pagamenti.ente.*;
 import org.junit.jupiter.api.BeforeEach;

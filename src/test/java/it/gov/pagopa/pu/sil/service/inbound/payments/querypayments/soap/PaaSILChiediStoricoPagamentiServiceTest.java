@@ -43,7 +43,7 @@ import java.util.Optional;
 
 import static it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.AbstractDebtorQueryPaymentService.PU_BFF_APP_NAME;
 import static it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.AbstractDebtorQueryPaymentService.RESOURCE_RECEIPT;
-import static it.gov.pagopa.pu.sil.util.Constants.EXCLUDED_DEBT_POSITION_TYPE_CODES;
+import static it.gov.pagopa.pu.sil.utils.Constants.EXCLUDED_DEBT_POSITION_TYPE_CODES;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 

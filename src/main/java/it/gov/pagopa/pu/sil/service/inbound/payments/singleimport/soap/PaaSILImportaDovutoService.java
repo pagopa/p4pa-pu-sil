@@ -14,12 +14,11 @@ import it.gov.pagopa.pu.sil.mapper.soap.PaaSILImportaDovutoMapper;
 import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.ManageDebtPositionService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.notice.NoticeService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.singleimport.BaseDebtPositionHandler;
-import it.gov.pagopa.pu.sil.util.Constants;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.Constants;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 import it.veneto.regione.pagamenti.ente.PaaSILImportaDovuto;
 import it.veneto.regione.pagamenti.ente.PaaSILImportaDovutoRisposta;
 import jakarta.activation.DataHandler;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.tuple.Pair;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -29,7 +28,6 @@ import java.util.List;
 import java.util.Objects;
 
 @Service
-@Slf4j
 public class PaaSILImportaDovutoService extends BaseDebtPositionHandler<PaaSILImportaDovuto, PaaSILImportaDovutoRisposta> {
   private final PaaSILImportaDovutoMapper paaSILImportaDovutoMapper;
   private final ManageDebtPositionMapper manageDebtPositionMapper;

@@ -2,11 +2,11 @@ package it.gov.pagopa.pu.sil.connector.organization.service;
 
 import it.gov.pagopa.pu.organization.dto.generated.OrgSilServiceDTO;
 import it.gov.pagopa.pu.sil.connector.organization.client.OrgSilServiceEntityClient;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
-@Component
+@Service
 public class OrgSilServiceComponentImpl implements OrgSilServiceComponent {
   private final OrgSilServiceEntityClient orgSilServiceEntityClient;
 

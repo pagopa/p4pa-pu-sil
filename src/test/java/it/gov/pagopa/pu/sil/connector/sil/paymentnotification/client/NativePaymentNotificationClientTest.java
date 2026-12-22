@@ -7,7 +7,7 @@ import it.gov.pagopa.pu.sil.registry.RegistryContextData;
 import it.gov.pagopa.pu.sil.registry.RegistryEventType;
 import it.gov.pagopa.pu.sil.registry.RegistryLogger;
 import it.gov.pagopa.pu.sil.registry.RegistryLoggerTest;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.gov.pagopa.sil.paymentnotification.client.generated.DefaultApi;
 import it.gov.pagopa.sil.paymentnotification.dto.generated.PaymentNotificationRequest;
 import org.junit.jupiter.api.AfterEach;

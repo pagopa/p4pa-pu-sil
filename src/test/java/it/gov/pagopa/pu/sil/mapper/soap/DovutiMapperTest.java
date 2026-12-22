@@ -4,8 +4,8 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionTypeOrg;
 import it.gov.pagopa.pu.debtpositions.dto.generated.InstallmentDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.PersonDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.PersonEntityType;
-import it.gov.pagopa.pu.sil.util.ConversionUtils;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.ConversionUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.veneto.regione.schemas._2012.pagamenti.ente.CtDatiSingoloVersamentoDovuti;
 import it.veneto.regione.schemas._2012.pagamenti.ente.CtDatiVersamentoDovuti;
 import it.veneto.regione.schemas._2012.pagamenti.ente.CtSoggettoPagatore;
@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class DovutiMapperTest {
   private final PodamFactory podamFactory = TestUtils.getPodamFactory();
 
-  private DovutiMapper dovutiMapper = new DovutiMapper();
+  private final DovutiMapper dovutiMapper = new DovutiMapper();
 
   @ParameterizedTest
   @CsvSource(value={

@@ -5,12 +5,10 @@ import it.gov.pagopa.pu.classification.dto.generated.AssessmentsBalanceView;
 import it.gov.pagopa.pu.sil.connector.classification.AssessmentService;
 import it.gov.pagopa.pu.sil.exception.common.NotFoundException;
 import it.gov.pagopa.pu.sil.service.AuthorizationService;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 
 import java.util.List;
 
-@Slf4j
 public abstract class BaseQueryAssessmentsService<R> {
   private final AssessmentService assessmentService;
 

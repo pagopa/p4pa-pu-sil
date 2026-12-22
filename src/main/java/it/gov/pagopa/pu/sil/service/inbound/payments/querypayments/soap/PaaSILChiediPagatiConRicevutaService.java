@@ -11,12 +11,11 @@ import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.DebtPositionIn
 import it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.AbstractQueryPaymentsService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.PaymentStatusRequest;
 import it.gov.pagopa.pu.sil.service.inbound.payments.receipt.ReceiptService;
-import it.gov.pagopa.pu.sil.util.ByteArrayDataSource;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.ByteArrayDataSource;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 import it.veneto.regione.pagamenti.ente.PaaSILChiediPagatiConRicevuta;
 import it.veneto.regione.pagamenti.ente.PaaSILChiediPagatiConRicevutaRisposta;
 import jakarta.activation.DataHandler;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.springframework.stereotype.Service;
@@ -25,7 +24,6 @@ import java.util.List;
 import java.util.stream.Stream;
 
 @Service
-@Slf4j
 public class PaaSILChiediPagatiConRicevutaService extends AbstractQueryPaymentsService<PaaSILChiediPagatiConRicevuta, PaaSILChiediPagatiConRicevutaRisposta> {
 
   private final PagatiMapper pagatiMapper;

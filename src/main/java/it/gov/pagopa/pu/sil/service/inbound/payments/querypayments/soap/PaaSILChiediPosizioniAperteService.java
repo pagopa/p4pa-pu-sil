@@ -14,7 +14,7 @@ import it.gov.pagopa.pu.sil.service.AuthorizationService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.DebtPositionCheckoutService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.AbstractDebtorQueryPaymentService;
 import it.gov.pagopa.pu.sil.service.JAXBTransformService;
-import it.gov.pagopa.pu.sil.util.ByteArrayDataSource;
+import it.gov.pagopa.pu.sil.utils.ByteArrayDataSource;
 import it.veneto.regione.pagamenti.ente.PaaSILChiediPosizioniAperte;
 import it.veneto.regione.pagamenti.ente.PaaSILChiediPosizioniAperteRisposta;
 import it.veneto.regione.pagamenti.ente.PaaSILPosizioniAperte;

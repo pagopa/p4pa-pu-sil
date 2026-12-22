@@ -5,10 +5,10 @@ import it.gov.pagopa.sil.actualization.dto.generated.UpdatedPayment;
 import it.gov.pagopa.pu.auth.dto.generated.UserInfo;
 import it.gov.pagopa.pu.organization.dto.generated.OrgSilServiceDTO;
 import it.gov.pagopa.pu.sil.connector.sil.actualization.client.ActualizationClient;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 
-@Component
+@Service
 public class ActualizationServiceImpl implements ActualizationService {
   private final ActualizationClient actualizationClient;
 

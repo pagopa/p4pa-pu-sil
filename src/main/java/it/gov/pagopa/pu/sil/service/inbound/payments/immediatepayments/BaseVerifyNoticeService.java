@@ -10,13 +10,12 @@ import it.gov.pagopa.pu.sil.exception.common.InvalidValueException;
 import it.gov.pagopa.pu.sil.service.AuthorizationService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.DebtPositionCheckoutService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.InstallmentFacadeService;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.sil.util.ValidationUtils;
-import java.util.List;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.ValidationUtils;
 import org.apache.commons.lang3.StringUtils;
 
-@Slf4j
+import java.util.List;
+
 public abstract class BaseVerifyNoticeService<I, O> {
 
   protected final OrganizationService organizationService;
