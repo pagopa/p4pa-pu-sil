@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.sil.config.json;
 
 import com.fasterxml.jackson.core.JsonParser;
-import it.gov.pagopa.pu.sil.util.Constants;
+import it.gov.pagopa.pu.sil.utils.Constants;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;

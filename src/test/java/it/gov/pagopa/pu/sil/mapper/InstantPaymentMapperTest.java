@@ -7,7 +7,7 @@ import it.gov.pagopa.pu.sil.connector.debtpositions.DebtPositionTypeService;
 import it.gov.pagopa.pu.sil.dto.generated.InstantPaymentRequest;
 import it.gov.pagopa.pu.sil.dto.generated.PaymentDTO;
 import it.gov.pagopa.pu.sil.dto.generated.TransferDTO;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -63,6 +63,7 @@ class InstantPaymentMapperTest {
 
     assertEquals(org.getOrganizationId(), dp.getOrganizationId());
     assertEquals(paymentDTO.getDescription(), dp.getDescription());
+    assertEquals(paymentDTO.getStationId(), dp.getStationId());
     assertTrue(dp.getIupdOrg().contains("CART_ID"));
     assertEquals(DebtPositionStatus.UNPAID, dp.getStatus());
     assertEquals(DebtPositionOrigin.SPONTANEOUS_SIL, dp.getDebtPositionOrigin());

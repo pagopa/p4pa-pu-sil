@@ -7,16 +7,18 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.PersonDTO;
 import it.gov.pagopa.pu.debtpositions.dto.generated.ReceiptDTO;
 import it.gov.pagopa.pu.organization.dto.generated.Organization;
 import it.gov.pagopa.pu.sil.connector.debtpositions.ReceiptService;
-import it.gov.pagopa.pu.sil.service.soap.JAXBTransformService;
-import it.gov.pagopa.pu.sil.util.Constants;
-import it.gov.pagopa.pu.sil.util.ConversionUtils;
-import it.gov.pagopa.pu.sil.util.Utilities;
+import it.gov.pagopa.pu.sil.service.JAXBTransformService;
+import it.gov.pagopa.pu.sil.utils.Constants;
+import it.gov.pagopa.pu.sil.utils.ConversionUtils;
+import it.gov.pagopa.pu.sil.utils.Utilities;
 import it.veneto.regione.schemas._2012.pagamenti.ente.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+import java.util.Objects;
+
+@Service
 @Slf4j
 @RequiredArgsConstructor
 public class PagatiMapper {
@@ -130,7 +132,7 @@ public class PagatiMapper {
     datiPagamento.setImportoTotalePagato(ConversionUtils.centsAmountToBigDecimalEuroAmount(receipt.getPaymentAmountCents()));
     // legacy outcome code is always OK code since no negative outcome receipt are sent by Nodo Pagamenti
     datiPagamento.setCodiceEsitoPagamento(Constants.LEGACY_PAYMENT_OUTCOME_CODE_OK);
-    installment.getTransfers().forEach(transfer -> {
+    Objects.requireNonNull(installment.getTransfers()).forEach(transfer -> {
       CtDatiSingoloPagamentoPagatiConRicevuta ctDatiSingoloPagamentoPagatiConRicevuta = new CtDatiSingoloPagamentoPagatiConRicevuta();
       ctDatiSingoloPagamentoPagatiConRicevuta.setIndiceDatiSingoloPagamento(transfer.getTransferIndex());
       ctDatiSingoloPagamentoPagatiConRicevuta.setIdentificativoUnivocoDovuto(installment.getIud());

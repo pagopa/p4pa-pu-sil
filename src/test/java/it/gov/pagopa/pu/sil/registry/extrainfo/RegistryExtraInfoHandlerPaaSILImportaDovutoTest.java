@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.sil.registry.extrainfo;
 
 import it.gov.pagopa.pu.sil.registry.RegistryLogger;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.veneto.regione.pagamenti.ente.ElementoListaDovutiEntiSecondari;
 import it.veneto.regione.pagamenti.ente.PaaSILImportaDovuto;
 import it.veneto.regione.pagamenti.ente.PaaSILImportaDovutoRisposta;

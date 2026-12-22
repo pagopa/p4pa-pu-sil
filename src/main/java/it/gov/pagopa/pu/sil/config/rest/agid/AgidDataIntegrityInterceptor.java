@@ -1,8 +1,8 @@
 package it.gov.pagopa.pu.sil.config.rest.agid;
 
 import com.nimbusds.jose.crypto.RSASSASigner;
-import it.gov.pagopa.pu.sil.util.AgidUtils;
-import it.gov.pagopa.pu.sil.util.CertUtils;
+import it.gov.pagopa.pu.sil.utils.AgidUtils;
+import it.gov.pagopa.pu.sil.utils.CertUtils;
 import jakarta.annotation.Nonnull;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpRequest;
@@ -13,7 +13,6 @@ import org.springframework.http.client.ClientHttpResponse;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.NoSuchAlgorithmException;
-import java.security.PrivateKey;
 import java.security.spec.InvalidKeySpecException;
 
 /**
@@ -28,7 +27,7 @@ public class AgidDataIntegrityInterceptor implements ClientHttpRequestIntercepto
     this.puIntegrityDataConfig = puIntegrityDataConfig;
     try {
       this.jwsRsaSigner = new RSASSASigner(
-        CertUtils.<PrivateKey>pemKey2PrivateKey("RSA", puIntegrityDataConfig.getPrivateKey())
+        CertUtils.pemKey2PrivateKey("RSA", puIntegrityDataConfig.getPrivateKey())
       );
     } catch (InvalidKeySpecException | NoSuchAlgorithmException | IOException e) {
       throw new IllegalStateException("Cannot build JWS Signer for PU service having issuer:" + puIntegrityDataConfig.getIssuer(), e);

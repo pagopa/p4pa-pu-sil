@@ -1,6 +1,6 @@
 package it.gov.pagopa.pu.sil.config;
 
-import it.gov.pagopa.pu.sil.util.UtilitiesTest;
+import it.gov.pagopa.pu.sil.utils.UtilitiesTest;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

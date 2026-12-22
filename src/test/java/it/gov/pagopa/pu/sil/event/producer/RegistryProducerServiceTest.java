@@ -6,11 +6,11 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import it.gov.pagopa.pu.auth.dto.generated.UserInfo;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryEventSubType;
 import it.gov.pagopa.pu.registries.dto.generated.RegistryOutcome;
-import it.gov.pagopa.pu.sil.util.UtilitiesTest;
+import it.gov.pagopa.pu.sil.utils.UtilitiesTest;
 import it.gov.pagopa.pu.sil.registry.RegistryContextData;
 import it.gov.pagopa.pu.sil.registry.RegistryEventType;
 import it.gov.pagopa.pu.sil.event.producer.dto.RegistryEventDTO;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.veneto.regione.pagamenti.ente.PaaSILAutorizzaImportFlusso;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
@@ -27,6 +27,9 @@ import org.springframework.messaging.Message;
 import uk.co.jemos.podam.api.PodamFactory;
 
 import java.time.OffsetDateTime;
+
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
 class RegistryProducerServiceTest {
@@ -103,7 +106,7 @@ class RegistryProducerServiceTest {
     registryProducerService.notifySilEvent(registryContextData, subType, requestorId, grantorId, outcome, body);
 
     // Then
-    Mockito.verify(streamBridge, Mockito.times(1)).send(
+    verify(streamBridge, times(1)).send(
       Mockito.eq("registryProducer-out-0"),
       Mockito.any(),
       Mockito.<Message<?>>argThat(m -> {

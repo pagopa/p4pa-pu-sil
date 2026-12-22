@@ -58,6 +58,7 @@ See [Postman collection](/postman/p4pa-pu-sil.postman_collection.json) and [Post
 * `pivotSILChiediAccertamento`: To get an assessment;
 
 ### 📌 Common HTTP status returned:
+* `200`: Successful operation;
 * `401`: Invalid access token provided, thus a new login is required;
 * `403`: Trying to access a not authorized resource.
 
@@ -105,12 +106,12 @@ See [log configured pattern](/src/main/resources/logback-spring.xml).
 
 ### 🌍 External
 * SIL - organization exposed services:
-  * [actualization service openApi](openapi/amount-updates.yaml): To ask the SIL the notification fee;
-    * [legacy openApi](openapi/amount-updates-legacy.yaml)
-  * [payment push notification service openApi](openapi/payment-notification.yaml): To inform the SIL about the payment event (RT received);
-    * [legacy openApi](openapi/payment-notification-legacy.yaml)
+  * [actualization service openApi](openapi/external/amount-updates.yaml): To ask the SIL the notification fee;
+    * [legacy openApi](openapi/external/amount-updates-legacy.yaml)
+  * [payment push notification service openApi](openapi/external/payment-notification.yaml): To inform the SIL about the payment event (RT received);
+    * [legacy openApi](openapi/external/payment-notification-legacy.yaml)
 * pagoPA `Nodo dei Pagamenti SPC` - PagoPA services to handle payments:
-  * [EC checkout openApi](openapi/node_checkout.yaml): To configure the payment session and return a URL where ask the user to proceed with it.
+  * [EC checkout openApi](openapi/external/node_checkout.yaml): To configure the payment session and return a URL where ask the user to proceed with it.
 
 ## 🔧 Configuration
 
@@ -125,16 +126,16 @@ See [application.yml](src/main/resources/application.yml) for each configurable 
 | SIL_WSDL_BASE_URL | Base URL through which the service is exposed, used to expose the WSDL document | http://localhost:8080 |
 
 #### ✏️ Logging
-| ENV                                   | DESCRIPTION                                                                                                                                                                     | DEFAULT |
-|---------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
-| LOG_LEVEL_ROOT                        | Base level                                                                                                                                                                      | INFO    |
-| LOG_LEVEL_PAGOPA                      | Base level of custom classes                                                                                                                                                    | INFO    |
-| LOG_LEVEL_SPRING                      | Level applied to Spring framework                                                                                                                                               | INFO    |
-| LOG_LEVEL_SPRING_BOOT_AVAILABILITY    | To print availability events                                                                                                                                                    | DEBUG   |
-| LOGGING_LEVEL_API_REQUEST_EXCEPTION   | Level applied to APIs exception                                                                                                                                                 | INFO    |
-| LOG_LEVEL_PERFORMANCE_LOG             | Level applied to [PerformanceLog](https://pagopa.atlassian.net/wiki/spaces/SPAC/pages/1540096383/Logging#2.2.-Log-di-performance)                                               | INFO    |
-| LOG_LEVEL_PERFORMANCE_LOG_API_REQUEST | Level applied to [API Performance Log](https://pagopa.atlassian.net/wiki/spaces/SPAC/pages/1540096383/Logging#2.2.2.1.-Log-di-perfomance-per-le-API)                            | INFO    |
-| LOG_LEVEL_PERFORMANCE_LOG_REST_INVOKE | Level applied to [REST invoke Performance Log](https://pagopa.atlassian.net/wiki/spaces/SPAC/pages/1540096383/Logging#2.2.2.2.-Log-di-performance-per-i-servizi-REST-integrati) | INFO    |
+| ENV                                   | DESCRIPTION                                                                                                                                            | DEFAULT |
+|---------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|---------|
+| LOG_LEVEL_ROOT                        | Base level                                                                                                                                             | INFO    |
+| LOG_LEVEL_PAGOPA                      | Base level of custom classes                                                                                                                           | INFO    |
+| LOG_LEVEL_SPRING                      | Level applied to Spring framework                                                                                                                      | INFO    |
+| LOG_LEVEL_SPRING_BOOT_AVAILABILITY    | To print availability events                                                                                                                           | DEBUG   |
+| LOGGING_LEVEL_API_REQUEST_EXCEPTION   | Level applied to APIs exception                                                                                                                        | INFO    |
+| LOG_LEVEL_PERFORMANCE_LOG             | Level applied to [PerformanceLog](https://raw.githubusercontent.com/pagopa/p4pa-doc/refs/heads/main/reference/technical-docs/Logging.pdf)              | INFO    |
+| LOG_LEVEL_PERFORMANCE_LOG_API_REQUEST | Level applied to [API Performance Log](https://raw.githubusercontent.com/pagopa/p4pa-doc/refs/heads/main/reference/technical-docs/Logging.pdf)         | INFO    |
+| LOG_LEVEL_PERFORMANCE_LOG_REST_INVOKE | Level applied to [REST invoke Performance Log](https://raw.githubusercontent.com/pagopa/p4pa-doc/refs/heads/main/reference/technical-docs/Logging.pdf) | INFO    |
 
 #### 🔁 Integrations
 
@@ -228,6 +229,10 @@ See [application.yml](src/main/resources/application.yml) for each configurable 
 ###### 📤 KAFKA PRODUCERS
 | ENV                                                | DESCRIPTION                                       | DEFAULT                    |
 |----------------------------------------------------|---------------------------------------------------|----------------------------|
+| KAFKA_AUDIT_TOPIC                     | Topic where to publish audit event                |         |
+| KAFKA_AUDIT_PRODUCER_SASL_JAAS_CONFIG | JAAS Config string used to perform authentication |         |
+| KAFKA_AUDIT_RETRIES                   | Max retries                                       | 180000  |
+| KAFKA_AUDIT_REQUEST_TIMEOUT_MS        | Request timeout (milliseconds)                    | 60000   |
 | KAFKA_TOPIC_REGISTRIES                             | Topic where to publish registry events            | p4pa-payhub-registries-evh |
 | KAFKA_REGISTRIES_PRODUCER_SASL_JAAS_CONFIG         | JAAS Config string used to perform authentication |                            |
 | KAFKA_REGISTRIES_PRODUCER_CONNECTION_MAX_IDLE_TIME | Max producer idle time (milliseconds)             | 180000                     |
@@ -238,6 +243,7 @@ See [application.yml](src/main/resources/application.yml) for each configurable 
 #### 💼 Business logic
 | ENV                                       | DESCRIPTION                                                                                                                                                                                                    | DEFAULT              |
 |-------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------|
+| ENABLE_KAFKA_AUDIT_APPENDER | If true, it will send audit data towards kafka topic ($KAFKA_AUDIT_TOPIC). | true |
 | PUBLIC_BASE_URL_PU_SIL                    | Public base URL towards [p4pa-pu-sil](https://github.com/pagopa/p4pa-pu-sil) service                                                                                                                           |                      |
 | PUBLIC_BASE_URL_BFF                       | Public base URL towards [p4pa-bff](https://github.com/pagopa/p4pa-pu-bff) service                                                                                                                              |                      |
 | PUBLIC_BASE_URL_FILESHARE                 | Public base URL towards [p4pa-fileshare](https://github.com/pagopa/p4pa-fileshare) service                                                                                                                     |                      |
@@ -271,6 +277,12 @@ Ensure the following tools are installed on your machine:
 
 ```sh
 ./gradlew dependencies --write-locks
+```
+
+### ❇️ Check for updates
+
+```sh
+./gradlew dependencyUpdates
 ```
 
 ### ⚙️ Build

@@ -1,50 +1,50 @@
 package it.gov.pagopa.pu.sil.connector.workflow.config;
 
+import it.gov.pagopa.pu.sil.config.json.JsonConfig;
 import it.gov.pagopa.pu.sil.connector.BaseApiHolderTest;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.web.util.DefaultUriBuilderFactory;
 
 @ExtendWith(MockitoExtension.class)
 class WorkflowApisHolderTest extends BaseApiHolderTest {
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
 
-  private WorkflowApisHolder workflowApisHolder;
+  private WorkflowApisHolder apisHolder;
+  private WorkflowApiClientConfig apiClientConfig;
 
   @BeforeEach
   void setUp() {
-    Mockito.when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-    Mockito.when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
-    WorkflowApiClientConfig clientConfig = WorkflowApiClientConfig.builder()
+    apiClientConfig = WorkflowApiClientConfig.builder()
       .baseUrl("http://example.com")
+      .maxAttempts(3)
+      .printBodyWhenError(true)
       .build();
-    workflowApisHolder = new WorkflowApisHolder(clientConfig, restTemplateBuilderMock);
+    apisHolder = new WorkflowApisHolder(apiClientConfig, restClientBuilder, new JsonConfig().objectMapperJackson3());
+
+    verifyApplicationNameConfiguration(apisHolder.getWorkflowApi(null));
   }
 
-  @AfterEach
-  void verifyNoMoreInteractions() {
-    Mockito.verifyNoMoreInteractions(
-      restTemplateBuilderMock,
-      restTemplateMock
+  @Test
+  void testRetryConfiguration() {
+    assertRetry(apiClientConfig,
+      accessToken -> apisHolder.getWorkflowApi(accessToken)
+        .waitWorkflowCompletion("1234", 1, 1000));
+  }
+
+  @Test
+  void testClientErrorHandling() {
+    assertClientErrorTranscodedWithoutRetry(accessToken -> apisHolder.getWorkflowApi(accessToken)
+        .waitWorkflowCompletion("1234", 1, 1000)
     );
   }
 
   @Test
   void whenDebtPositionApiThenAuthenticationShouldBeSetInThreadSafeMode() throws InterruptedException {
     assertAuthenticationShouldBeSetInThreadSafeMode(
-      accessToken -> workflowApisHolder.getWorkflowApi(accessToken)
+      accessToken -> apisHolder.getWorkflowApi(accessToken)
         .waitWorkflowCompletion("1234", 1, 1000),
-      new ParameterizedTypeReference<>() {
-      },
-      workflowApisHolder::unload);
+      apisHolder::unload);
   }
 
 }
