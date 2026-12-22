@@ -90,13 +90,8 @@ val jackson2DatabindVersion = "2.22.3"
 val snappyJavaVersion = "1.1.10.9"
 val lz4JavaVersion = "1.11.4"
 
-dependencyManagement {
-  imports {
-    mavenBom("org.springframework.cloud:spring-cloud-dependencies:$springCloudDepsVersion")
-  }
-}
-
 dependencies {
+  implementation(platform("org.springframework.cloud:spring-cloud-dependencies:$springCloudDepsVersion"))
   implementation("org.springframework.boot:spring-boot-starter-webmvc")
   implementation("org.springframework.boot:spring-boot-starter-opentelemetry")
   implementation("org.springframework.boot:spring-boot-starter-restclient")
