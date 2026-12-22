@@ -4,7 +4,7 @@ import it.gov.pagopa.pu.sil.enums.SilFaults;
 import it.gov.pagopa.pu.sil.exception.ExportFileServiceException;
 import it.gov.pagopa.pu.sil.exception.IngestionFlowFileTypeValidationException;
 import it.gov.pagopa.pu.sil.exception.soap.SoapFaultTranscoded;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

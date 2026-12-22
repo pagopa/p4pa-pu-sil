@@ -1,56 +1,61 @@
 package it.gov.pagopa.pu.sil.connector.pagopa.checkout.client;
 
 import it.gov.pagopa.nodo.checkout.dto.generated.CartRequest;
+import it.gov.pagopa.nodo.checkout.generated.ApiClient;
 import it.gov.pagopa.pu.sil.connector.pagopa.checkout.config.CheckoutApiClientConfig;
-import it.gov.pagopa.pu.sil.util.StatusModifyingClientHttpResponseWrapper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.HttpRequest;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.http.client.ClientHttpRequestExecution;
-import org.springframework.http.client.ClientHttpResponse;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.http.client.ClientHttpRequestFactory;
+import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.test.web.client.ExpectedCount;
+import org.springframework.test.web.client.MockRestServiceServer;
+import org.springframework.test.web.client.match.MockRestRequestMatchers;
+import org.springframework.test.web.client.response.MockRestResponseCreators;
+import org.springframework.web.client.RestClient;
 import org.springframework.web.util.DefaultUriBuilderFactory;
 
-import java.io.IOException;
 import java.net.URI;
+import java.util.Objects;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 
 @ExtendWith(MockitoExtension.class)
 class CheckoutClientTest {
 
-  @Mock
-  private RestTemplateBuilder restTemplateBuilderMock;
+  protected final RestClient.Builder restClientBuilder = RestClient.builder();
+  protected final MockRestServiceServer server = MockRestServiceServer.bindTo(restClientBuilder).ignoreExpectOrder(true).build();
+  private final ClientHttpRequestFactory mockRequestFactory = (ClientHttpRequestFactory)Objects.requireNonNull(ReflectionTestUtils.getField(restClientBuilder, "requestFactory"));
 
-  @Mock
-  private RestTemplate restTemplateMock;
+  @AfterEach
+  void clear() {
+    server.verify();
+    server.reset();
+  }
 
   private CheckoutClient checkoutClient;
+  private CheckoutApiClientConfig apiClientConfig;
 
   @BeforeEach
   void setUp() {
-    CheckoutApiClientConfig apiClientConfig = new CheckoutApiClientConfig();
-    apiClientConfig.setBaseUrl("http://example.com");
-    Mockito.when(restTemplateBuilderMock.build()).thenReturn(restTemplateMock);
-    checkoutClient = new CheckoutClient(apiClientConfig, restTemplateBuilderMock);
-  }
+    apiClientConfig = CheckoutApiClientConfig.builder()
+      .baseUrl("http://example.com")
+      .maxAttempts(3)
+      .printBodyWhenError(true)
+      .build();
 
-  @AfterEach
-  void verifyNoMoreInteractions(){
-    Mockito.verifyNoMoreInteractions(
-      restTemplateBuilderMock
-    );
+
+    checkoutClient = new CheckoutClient(apiClientConfig, restClientBuilder);
+
+    // Restore clientRequestFactory to the mock one, as the CheckoutClient constructor overrides it with a custom one.
+    ApiClient apiClient = checkoutClient.getCheckoutApiClient().getApiClient();
+    RestClient restClient = apiClient.getRestClient();
+    ReflectionTestUtils.setField(restClient, "clientRequestFactory", mockRequestFactory);
   }
 
   @Test
@@ -58,9 +63,12 @@ class CheckoutClientTest {
     //given
     String expectedResponse = "http://location";
     CartRequest request = new CartRequest();
-    Mockito.when(restTemplateMock.exchange(Mockito.any(), Mockito.any(ParameterizedTypeReference.class)))
-      .thenReturn(ResponseEntity.status(CheckoutClient.FAKE_REDIRECT_STATUS).location(URI.create(expectedResponse)).build());
-    Mockito.when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
+
+    server.expect(ExpectedCount.once(), requestTo(new DefaultUriBuilderFactory(apiClientConfig.getBaseUrl()).builder().path("/carts").build()))
+      .andExpect(MockRestRequestMatchers.method(HttpMethod.POST))
+      .andRespond(MockRestResponseCreators.withStatus(CheckoutClient.FAKE_REDIRECT_STATUS)
+        .location(URI.create(expectedResponse))
+      );
 
     //when
     String response = checkoutClient.checkoutCart(request);
@@ -73,9 +81,10 @@ class CheckoutClientTest {
   void givenRedirectUrlNullWhenCheckoutCartThenException(){
     //given
     CartRequest request = new CartRequest();
-    Mockito.when(restTemplateMock.exchange(Mockito.any(), Mockito.any(ParameterizedTypeReference.class)))
-      .thenReturn(ResponseEntity.status(CheckoutClient.FAKE_REDIRECT_STATUS).build());
-    Mockito.when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
+
+    server.expect(ExpectedCount.once(), requestTo(new DefaultUriBuilderFactory(apiClientConfig.getBaseUrl()).builder().path("/carts").build()))
+      .andExpect(MockRestRequestMatchers.method(HttpMethod.POST))
+      .andRespond(MockRestResponseCreators.withStatus(CheckoutClient.FAKE_REDIRECT_STATUS));
 
     //when
     String response = checkoutClient.checkoutCart(request);
@@ -88,9 +97,10 @@ class CheckoutClientTest {
   void givenNoRedirectionWhenCheckoutCartThenException(){
     //given
     CartRequest request = new CartRequest();
-    Mockito.when(restTemplateMock.exchange(Mockito.any(), Mockito.any(ParameterizedTypeReference.class)))
-      .thenReturn(ResponseEntity.status(HttpStatus.OK).build());
-    Mockito.when(restTemplateMock.getUriTemplateHandler()).thenReturn(new DefaultUriBuilderFactory());
+
+    server.expect(ExpectedCount.once(), requestTo(new DefaultUriBuilderFactory(apiClientConfig.getBaseUrl()).builder().path("/carts").build()))
+      .andExpect(MockRestRequestMatchers.method(HttpMethod.POST))
+      .andRespond(MockRestResponseCreators.withStatus(HttpStatus.OK));
 
     //when
     String response = checkoutClient.checkoutCart(request);
@@ -100,32 +110,22 @@ class CheckoutClientTest {
   }
 
   @Test
-  void returnsModifiedResponseFor3xxStatus() throws IOException {
-    HttpRequest request = mock(HttpRequest.class);
-    ClientHttpRequestExecution execution = mock(ClientHttpRequestExecution.class);
-    ClientHttpResponse originalResponse = mock(ClientHttpResponse.class);
+  void returnsModifiedResponseFor3xxStatus() {
+    //given
+    String expectedResponse = "http://location";
+    CartRequest request = new CartRequest();
 
-    Mockito.when(originalResponse.getStatusCode()).thenReturn(HttpStatus.FOUND);
-    Mockito.when(execution.execute(any(), any())).thenReturn(originalResponse);
+    server.expect(ExpectedCount.once(), requestTo(new DefaultUriBuilderFactory(apiClientConfig.getBaseUrl()).builder().path("/carts").build()))
+      .andExpect(MockRestRequestMatchers.method(HttpMethod.POST))
+      .andRespond(MockRestResponseCreators.withStatus(HttpStatus.FOUND)
+        .location(URI.create(expectedResponse))
+      );
 
-    ClientHttpResponse result = checkoutClient.redirectInterceptor(request, new byte[0], execution);
+    //when
+    String response = checkoutClient.checkoutCart(request);
 
-    Assertions.assertTrue(result instanceof StatusModifyingClientHttpResponseWrapper);
-    Assertions.assertEquals(CheckoutClient.FAKE_REDIRECT_STATUS, ((StatusModifyingClientHttpResponseWrapper) result).getStatusCode());
-  }
-
-  @Test
-  void returnsOriginalResponseForNon3xxStatus() throws IOException {
-    HttpRequest request = mock(HttpRequest.class);
-    ClientHttpRequestExecution execution = mock(ClientHttpRequestExecution.class);
-    ClientHttpResponse originalResponse = mock(ClientHttpResponse.class);
-
-    Mockito.when(originalResponse.getStatusCode()).thenReturn(HttpStatus.OK);
-    Mockito.when(execution.execute(any(), any())).thenReturn(originalResponse);
-
-    ClientHttpResponse result = checkoutClient.redirectInterceptor(request, new byte[0], execution);
-
-    Assertions.assertSame(originalResponse, result);
+    //verify
+    Assertions.assertSame(expectedResponse, response);
   }
 
 }

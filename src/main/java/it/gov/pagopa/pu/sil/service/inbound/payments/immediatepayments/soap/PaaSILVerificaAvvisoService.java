@@ -8,16 +8,14 @@ import it.gov.pagopa.pu.sil.exception.common.InvalidValueException;
 import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.DebtPositionCheckoutService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.InstallmentFacadeService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.immediatepayments.BaseVerifyNoticeService;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.sil.util.Utilities;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.Utilities;
 import it.veneto.regione.pagamenti.ente.PaaSILVerificaAvviso;
 import it.veneto.regione.pagamenti.ente.PaaSILVerificaAvvisoRisposta;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
-@Slf4j
 public class PaaSILVerificaAvvisoService extends BaseVerifyNoticeService<PaaSILVerificaAvviso, PaaSILVerificaAvvisoRisposta> {
 
   private final String auxDigit;

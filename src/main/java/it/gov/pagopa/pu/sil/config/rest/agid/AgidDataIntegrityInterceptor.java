@@ -1,8 +1,8 @@
 package it.gov.pagopa.pu.sil.config.rest.agid;
 
 import com.nimbusds.jose.crypto.RSASSASigner;
-import it.gov.pagopa.pu.sil.util.AgidUtils;
-import it.gov.pagopa.pu.sil.util.CertUtils;
+import it.gov.pagopa.pu.sil.utils.AgidUtils;
+import it.gov.pagopa.pu.sil.utils.CertUtils;
 import jakarta.annotation.Nonnull;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpRequest;

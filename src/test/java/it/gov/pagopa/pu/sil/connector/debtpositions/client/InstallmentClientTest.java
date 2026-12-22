@@ -18,7 +18,7 @@ import org.springframework.http.HttpStatus;
 
 import java.util.List;
 
-import static it.gov.pagopa.pu.sil.util.Constants.ORDINARY_DEBT_POSITION_ORIGINS;
+import static it.gov.pagopa.pu.sil.utils.Constants.ORDINARY_DEBT_POSITION_ORIGINS;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)

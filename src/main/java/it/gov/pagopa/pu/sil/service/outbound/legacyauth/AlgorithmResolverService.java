@@ -2,7 +2,7 @@ package it.gov.pagopa.pu.sil.service.outbound.legacyauth;
 
 import com.auth0.jwt.algorithms.Algorithm;
 import it.gov.pagopa.pu.organization.dto.generated.JwtAlgorithm;
-import it.gov.pagopa.pu.sil.util.CertUtils;
+import it.gov.pagopa.pu.sil.utils.CertUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.springframework.stereotype.Service;
 

@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.sil.service.inbound.payments.receipt;
 import it.gov.pagopa.pu.sil.connector.fileshare.FileShareService;
 import it.gov.pagopa.pu.sil.exception.common.IllegalStateBusinessException;
 import it.gov.pagopa.pu.sil.exception.common.NotFoundException;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;

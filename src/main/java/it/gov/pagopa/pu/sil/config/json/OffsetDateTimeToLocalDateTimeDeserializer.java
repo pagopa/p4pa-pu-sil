@@ -3,7 +3,7 @@ package it.gov.pagopa.pu.sil.config.json;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
-import it.gov.pagopa.pu.sil.util.Constants;
+import it.gov.pagopa.pu.sil.utils.Constants;
 import org.springframework.context.annotation.Configuration;
 
 import java.io.IOException;

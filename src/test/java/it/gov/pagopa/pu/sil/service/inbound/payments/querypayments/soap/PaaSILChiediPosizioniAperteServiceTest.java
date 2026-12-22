@@ -13,7 +13,7 @@ import it.gov.pagopa.pu.sil.mapper.soap.DovutiMapper;
 import it.gov.pagopa.pu.sil.service.AuthorizationService;
 import it.gov.pagopa.pu.sil.service.JAXBTransformService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.DebtPositionCheckoutService;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.veneto.regione.pagamenti.ente.PaaSILChiediPosizioniAperte;
 import it.veneto.regione.pagamenti.ente.PaaSILChiediPosizioniAperteRisposta;
 import it.veneto.regione.pagamenti.ente.PaaSILPosizioniAperte;
@@ -36,7 +36,7 @@ import uk.co.jemos.podam.api.PodamFactory;
 import java.util.List;
 import java.util.Optional;
 
-import static it.gov.pagopa.pu.sil.util.Constants.EXCLUDED_DEBT_POSITION_TYPE_CODES;
+import static it.gov.pagopa.pu.sil.utils.Constants.EXCLUDED_DEBT_POSITION_TYPE_CODES;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 

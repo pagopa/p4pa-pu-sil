@@ -5,10 +5,8 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.DebtPositionTypeOrg;
 import it.gov.pagopa.pu.sil.connector.debtpositions.DebtPositionTypeService;
 import it.gov.pagopa.pu.sil.exception.ExportFileServiceException;
 import it.gov.pagopa.pu.sil.service.AuthorizationService;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
-import lombok.extern.slf4j.Slf4j;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 
-@Slf4j
 public abstract class AbstractExportFileReservationService {
     public static final String IDENTIFICATIVO_TIPO_DOVUTO_SECONDARIO = "SECONDARIO";
 

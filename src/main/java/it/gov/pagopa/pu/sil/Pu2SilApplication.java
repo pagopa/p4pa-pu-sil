@@ -1,6 +1,6 @@
 package it.gov.pagopa.pu.sil;
 
-import it.gov.pagopa.pu.sil.util.Constants;
+import it.gov.pagopa.pu.sil.utils.Constants;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration;

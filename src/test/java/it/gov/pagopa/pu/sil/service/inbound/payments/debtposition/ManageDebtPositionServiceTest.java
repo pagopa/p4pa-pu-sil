@@ -6,8 +6,8 @@ import it.gov.pagopa.pu.debtpositions.dto.generated.MixedDebtPositionDTO;
 import it.gov.pagopa.pu.sil.connector.debtpositions.DebtPositionService;
 import it.gov.pagopa.pu.sil.connector.workflow.service.WorkflowService;
 import it.gov.pagopa.pu.sil.exception.WorkflowErrorException;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -19,7 +19,7 @@ import uk.co.jemos.podam.api.PodamFactory;
 
 import java.util.List;
 
-import static it.gov.pagopa.pu.sil.util.Constants.WORKFLOW_STATUS_COMPLETED_VALUE;
+import static it.gov.pagopa.pu.sil.utils.Constants.WORKFLOW_STATUS_COMPLETED_VALUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.when;

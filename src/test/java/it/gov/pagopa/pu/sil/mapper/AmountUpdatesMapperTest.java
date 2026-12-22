@@ -1,7 +1,7 @@
 package it.gov.pagopa.pu.sil.mapper;
 
 import it.gov.pagopa.pu.sil.dto.generated.ActualizationResultDTO;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import it.gov.pagopa.sil.actualization.dto.generated.UpdatedPayment;
 import it.gov.pagopa.sil.actualizationlegacy.dto.generated.PagamentoAggiornato;
 import org.junit.jupiter.api.BeforeEach;

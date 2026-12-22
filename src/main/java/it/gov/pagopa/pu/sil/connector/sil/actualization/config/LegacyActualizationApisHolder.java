@@ -1,31 +1,24 @@
 package it.gov.pagopa.pu.sil.connector.sil.actualization.config;
 
-import it.gov.pagopa.sil.actualizationlegacy.generated.ApiClient;
+import it.gov.pagopa.pu.sil.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.sil.actualizationlegacy.client.generated.DefaultApi;
-import it.gov.pagopa.pu.sil.config.rest.RestTemplateConfig;
+import it.gov.pagopa.sil.actualizationlegacy.generated.ApiClient;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
-import org.springframework.stereotype.Component;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-@Component
+@Service
 public class LegacyActualizationApisHolder {
-  private final ActualizationApiClientConfig clientConfig;
-  private final RestTemplate restTemplate;
+  private final RestClient restClient;
   private final Map<String, DefaultApi> actualizationApisMap = new ConcurrentHashMap<>();
   private final ThreadLocal<String> bearerTokenHolder = new ThreadLocal<>();
 
   public LegacyActualizationApisHolder(ActualizationApiClientConfig clientConfig,
-                                       RestTemplateBuilder restTemplateBuilder) {
-    this.restTemplate = restTemplateBuilder.build();
-    this.clientConfig = clientConfig;
-
-    if (clientConfig.isPrintBodyWhenError()) {
-      restTemplate.setErrorHandler(RestTemplateConfig.bodyPrinterWhenError("SIL-ACTUALIZATION-LEGACY"));
-    }
+                                       RestClient.Builder restClientBuilder) {
+    this.restClient = clientConfig.buildRestClient(restClientBuilder, HttpClientErrorJsonBodyHandler.statusOnly("SIL-ACTUALIZATION-LEGACY"));
   }
 
   @PreDestroy
@@ -36,11 +29,9 @@ public class LegacyActualizationApisHolder {
   public DefaultApi getAmountUpdatesLegacyApi(String accessToken, String serviceUrl) {
     bearerTokenHolder.set(accessToken);
     return actualizationApisMap.computeIfAbsent(serviceUrl, url -> {
-      ApiClient apiClient = new ApiClient(restTemplate);
+      ApiClient apiClient = new ApiClient(restClient);
       apiClient.setBasePath(serviceUrl);
       apiClient.setBearerToken(bearerTokenHolder::get);
-      apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-      apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
       return new DefaultApi(apiClient);
     });
   }

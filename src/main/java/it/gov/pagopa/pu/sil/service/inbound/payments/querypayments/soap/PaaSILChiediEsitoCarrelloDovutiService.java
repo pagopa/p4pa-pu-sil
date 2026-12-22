@@ -13,8 +13,8 @@ import it.gov.pagopa.pu.sil.service.inbound.payments.debtposition.DebtPositionIn
 import it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.AbstractQueryPaymentsService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.PaymentStatusRequest;
 import it.gov.pagopa.pu.sil.service.inbound.payments.receipt.ReceiptService;
-import it.gov.pagopa.pu.sil.util.ByteArrayDataSource;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
+import it.gov.pagopa.pu.sil.utils.ByteArrayDataSource;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 import it.veneto.regione.pagamenti.ente.ListaCarrelli;
 import it.veneto.regione.pagamenti.ente.PaaSILChiediEsitoCarrelloDovuti;
 import it.veneto.regione.pagamenti.ente.PaaSILChiediEsitoCarrelloDovutiRisposta;

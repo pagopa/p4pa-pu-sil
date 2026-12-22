@@ -16,7 +16,7 @@ import it.gov.pagopa.pu.sil.service.inbound.payments.immediatepayments.InstantPa
 import it.gov.pagopa.pu.sil.service.inbound.payments.immediatepayments.VerifyNoticeService;
 import it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.PaymentStatusRequest;
 import it.gov.pagopa.pu.sil.service.inbound.payments.querypayments.QueryPaymentsService;
-import it.gov.pagopa.pu.sil.util.TestUtils;
+import it.gov.pagopa.pu.sil.utils.TestUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.commons.lang3.tuple.Triple;
 import org.junit.jupiter.api.AfterEach;

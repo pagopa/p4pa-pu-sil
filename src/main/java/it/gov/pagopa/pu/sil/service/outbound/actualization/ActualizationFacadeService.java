@@ -1,28 +1,28 @@
 package it.gov.pagopa.pu.sil.service.outbound.actualization;
 
+import it.gov.pagopa.pu.auth.dto.generated.UserInfo;
+import it.gov.pagopa.pu.organization.dto.generated.OrgSilServiceDTO;
+import it.gov.pagopa.pu.sil.connector.organization.service.OrgSilServiceComponent;
+import it.gov.pagopa.pu.sil.connector.sil.actualization.ActualizationService;
+import it.gov.pagopa.pu.sil.connector.sil.actualization.LegacyActualizationService;
+import it.gov.pagopa.pu.sil.dto.generated.ActualizationResultDTO;
+import it.gov.pagopa.pu.sil.exception.PaymentInvalidStatusException;
+import it.gov.pagopa.pu.sil.exception.PaymentNotFoundException;
+import it.gov.pagopa.pu.sil.exception.PaymentNotNotifiedException;
+import it.gov.pagopa.pu.sil.exception.common.IllegalStateBusinessException;
+import it.gov.pagopa.pu.sil.mapper.AmountUpdatesMapper;
+import it.gov.pagopa.pu.sil.service.AuthorizationService;
+import it.gov.pagopa.pu.sil.service.outbound.SilAccessTokenService;
+import it.gov.pagopa.pu.sil.utils.ErrorCodeConstants;
 import it.gov.pagopa.sil.actualization.dto.generated.Error;
 import it.gov.pagopa.sil.actualization.dto.generated.Payment;
 import it.gov.pagopa.sil.actualization.dto.generated.UpdatedPayment;
 import it.gov.pagopa.sil.actualizationlegacy.dto.generated.Pagamento;
 import it.gov.pagopa.sil.actualizationlegacy.dto.generated.PagamentoAggiornato;
-import it.gov.pagopa.pu.auth.dto.generated.UserInfo;
-import it.gov.pagopa.pu.organization.dto.generated.OrgSilServiceDTO;
-import it.gov.pagopa.pu.sil.connector.sil.actualization.ActualizationService;
-import it.gov.pagopa.pu.sil.connector.sil.actualization.LegacyActualizationService;
-import it.gov.pagopa.pu.sil.connector.organization.service.OrgSilServiceComponent;
-import it.gov.pagopa.pu.sil.dto.generated.ActualizationResultDTO;
-import it.gov.pagopa.pu.sil.exception.*;
-import it.gov.pagopa.pu.sil.exception.common.IllegalStateBusinessException;
-import it.gov.pagopa.pu.sil.mapper.AmountUpdatesMapper;
-import it.gov.pagopa.pu.sil.service.AuthorizationService;
-import it.gov.pagopa.pu.sil.service.outbound.SilAccessTokenService;
-import it.gov.pagopa.pu.sil.util.ErrorCodeConstants;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.BooleanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpServerErrorException;
 
-@Slf4j
 @Service
 public class ActualizationFacadeService {
   private final OrgSilServiceComponent orgSilServiceComponent;

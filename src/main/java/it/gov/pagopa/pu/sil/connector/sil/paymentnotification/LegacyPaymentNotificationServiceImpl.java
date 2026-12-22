@@ -4,9 +4,9 @@ import it.gov.pagopa.sil.paymentnotificationlegacy.dto.generated.PaymentNotifica
 import it.gov.pagopa.pu.auth.dto.generated.UserInfo;
 import it.gov.pagopa.pu.organization.dto.generated.OrgSilServiceDTO;
 import it.gov.pagopa.pu.sil.connector.sil.paymentnotification.client.LegacyPaymentNotificationClient;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 public class LegacyPaymentNotificationServiceImpl implements LegacyPaymentNotificationService {
   private final LegacyPaymentNotificationClient legacyPaymentNotificationClient;
 
